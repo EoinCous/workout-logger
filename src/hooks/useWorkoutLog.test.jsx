@@ -1,5 +1,5 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useState } from "react";
 import { useAuthentication } from "../context/AuthenticationContext";
 import { useWorkout } from "../context/WorkoutContext";
@@ -58,6 +58,10 @@ const makeLog = (exercises = [benchPress]) => ({
 let initialWorkoutState;
 
 describe("useWorkoutLog", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   beforeEach(() => {
     vi.clearAllMocks();
     initialWorkoutState = {
@@ -231,6 +235,7 @@ describe("useWorkoutLog", () => {
       newSeconds: "",
       newWeight: "",
     });
+    expect(result.current.currentLog.exercises[0].sets[0].loggedAt).toBeTruthy();
     expect(result.current.hasAnySets).toBe(true);
   });
 
@@ -244,16 +249,17 @@ describe("useWorkoutLog", () => {
     act(() => {
       result.current.copyLastSet("bench-press");
     });
-    expect(result.current.currentLog.exercises[0].sets).toEqual([
+    expect(result.current.currentLog.exercises[0].sets).toMatchObject([
       { reps: "8", weight: "80" },
       { reps: "6", weight: "85" },
       { reps: "6", weight: "85" },
     ]);
+    expect(result.current.currentLog.exercises[0].sets[2].loggedAt).toBeTruthy();
 
     act(() => {
       result.current.removeSet("bench-press", 1);
     });
-    expect(result.current.currentLog.exercises[0].sets).toEqual([
+    expect(result.current.currentLog.exercises[0].sets).toMatchObject([
       { reps: "8", weight: "80" },
       { reps: "6", weight: "85" },
     ]);
@@ -272,10 +278,11 @@ describe("useWorkoutLog", () => {
       result.current.copyLastSet("plank");
     });
 
-    expect(result.current.currentLog.exercises[0].sets).toEqual([
+    expect(result.current.currentLog.exercises[0].sets).toMatchObject([
       { seconds: 90, weight: "0" },
       { seconds: 90, weight: "0" },
     ]);
+    expect(result.current.currentLog.exercises[0].sets[1].loggedAt).toBeTruthy();
   });
 
   it("adds an exercise and clears the selected exercise", () => {
@@ -374,6 +381,48 @@ describe("useWorkoutLog", () => {
     expect(mocks.navigate).toHaveBeenCalledWith("/workout-summary", {
       state: { workout: fetchedWorkouts[0] },
     });
+  });
+
+  it("uses the current time when the last set was logged less than 30 minutes ago", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-11-14T16:30:00.000Z"));
+    initialWorkoutState.currentLog = makeLog([{
+      ...benchPress,
+      sets: [{
+        reps: "8",
+        weight: "80",
+        loggedAt: "2026-11-14T16:00:01.000Z",
+      }],
+    }]);
+
+    const { result } = renderHook(() => useWorkoutLog());
+
+    await act(async () => {
+      await result.current.completeWorkout();
+    });
+
+    expect(insertWorkout.mock.calls[0][1].completedAt).toBe("2026-11-14T16:30:00.000Z");
+  });
+
+  it("uses the last set time when it was logged at least 30 minutes ago", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-11-14T16:30:00.000Z"));
+    initialWorkoutState.currentLog = makeLog([{
+      ...benchPress,
+      sets: [{
+        reps: "8",
+        weight: "80",
+        loggedAt: "2026-11-14T16:00:00.000Z",
+      }],
+    }]);
+
+    const { result } = renderHook(() => useWorkoutLog());
+
+    await act(async () => {
+      await result.current.completeWorkout();
+    });
+
+    expect(insertWorkout.mock.calls[0][1].completedAt).toBe("2026-11-14T16:00:00.000Z");
   });
 
   it("records a timed personal best when equal duration is achieved with more weight", async () => {

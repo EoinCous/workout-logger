@@ -8,6 +8,7 @@ type WorkoutSet = JsonObject & {
   reps?: string | number;
   weight?: string | number;
   seconds?: number;
+  loggedAt?: string;
 };
 
 type WorkoutExercise = JsonObject & {

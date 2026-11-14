@@ -21,6 +21,7 @@ type WorkoutSet = {
   reps?: string | number;
   weight?: string | number;
   seconds?: number;
+  loggedAt?: string;
 };
 type WorkoutExercise = {
   id: string;
@@ -108,6 +109,20 @@ const isValidInput = (value: string): boolean => {
   return !Number.isNaN(number) && number >= 0;
 };
 
+const getCompletedAt = (currentLog: WorkoutLog): string => {
+  const now = Date.now();
+  const loggedSetTimes = currentLog.exercises
+    .flatMap((exercise) => exercise.sets)
+    .map((set) => set.loggedAt ? Date.parse(set.loggedAt) : Number.NaN)
+    .filter(Number.isFinite);
+  const lastSetTime = loggedSetTimes.reduce((latest, timestamp) => Math.max(latest, timestamp), Number.NEGATIVE_INFINITY)
+  const completedAt = Number.isFinite(lastSetTime) && now - lastSetTime >= 30 * 60 * 1000
+    ? lastSetTime
+    : now;
+
+  return new Date(completedAt).toISOString();
+};
+
 const useWorkoutLog = () => {
   const {
     status,
@@ -185,8 +200,8 @@ const useWorkoutLog = () => {
           if (isTimedExercise ? !isValidDurationInput : !isValidInput(newReps)) return exercise;
           const validWeight = isValidInput(newWeight) ? newWeight : "0";
           const set: WorkoutSet = isTimedExercise
-            ? { weight: validWeight, seconds: minutes * 60 + seconds }
-            : { reps: newReps, weight: validWeight };
+            ? { weight: validWeight, seconds: minutes * 60 + seconds, loggedAt: new Date().toISOString() }
+            : { reps: newReps, weight: validWeight, loggedAt: new Date().toISOString() };
 
           return {
             ...exercise,
@@ -211,7 +226,7 @@ const useWorkoutLog = () => {
 
           return {
             ...exercise,
-            sets: [...exercise.sets, { ...lastSet }],
+            sets: [...exercise.sets, { ...lastSet, loggedAt: new Date().toISOString() }],
           };
         }),
       }
@@ -271,7 +286,7 @@ const useWorkoutLog = () => {
     const rawCompletedWorkout: WorkoutRecord = {
       ...currentPlan,
       exercises: currentLog.exercises.filter((exercise) => exercise.sets.length > 0),
-      completedAt: new Date().toISOString(),
+      completedAt: getCompletedAt(currentLog),
       notes: currentLog.notes,
     };
     rawCompletedWorkout.personalBests = calculateNewPersonalBests(

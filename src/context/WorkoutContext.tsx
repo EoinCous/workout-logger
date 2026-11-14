@@ -7,6 +7,7 @@ type WorkoutSet = {
   reps?: string | number;
   weight?: string | number;
   seconds?: number;
+  loggedAt?: string;
 };
 
 type WorkoutExercise = {
