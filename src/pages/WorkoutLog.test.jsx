@@ -20,7 +20,7 @@ describe("WorkoutLog", () => {
         exercises: [],
         notes: "",
       },
-      currentPlan: { type: "strength" },
+      currentPlan: { type: "push" },
       selectedExerciseId: "",
       setSelectedExerciseId: vi.fn(),
       isSubmitting: false,
@@ -44,6 +44,7 @@ describe("WorkoutLog", () => {
   it("shows elapsed time from the workout start and updates live", () => {
     render(<WorkoutLog />);
 
+    expect(screen.getByRole("heading", { name: "Push Workout" })).toBeTruthy();
     expect(screen.getByRole("timer").textContent).toBe("00:00:00");
 
     act(() => {

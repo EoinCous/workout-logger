@@ -50,11 +50,17 @@ const WorkoutLog = () => {
   const elapsedSeconds = Number.isFinite(startTime)
     ? Math.max(0, Math.floor((now - startTime) / 1000))
     : 0;
+  const workoutType = currentPlan?.type
+    ? `${currentPlan.type.charAt(0).toUpperCase()}${currentPlan.type.slice(1)}`
+    : "Routine";
 
   return (
     <div className="workout-log fade-in">
       <header className="log-header">
-        <h1 className="page-title">Log Workout</h1>
+        <div className="log-header-copy">
+          <span className="log-eyebrow">Active session</span>
+          <h1 className="page-title">{workoutType} Workout</h1>
+        </div>
         <div className="log-header-meta">
           <div className="workout-timer">
             <span className="workout-timer-label">Duration</span>
@@ -67,22 +73,21 @@ const WorkoutLog = () => {
               {formatElapsedTime(elapsedSeconds)}
             </time>
           </div>
-          <div className="workout-type-badge">
-            {currentPlan?.type?.toUpperCase() ?? "ROUTINE"}
-          </div>
         </div>
       </header>
 
-      {currentLog.exercises.map((exercise) => (
-        <WorkoutExerciseCard
-          key={exercise.id}
-          exercise={exercise}
-          onInputChange={handleInputChange}
-          onAddSet={addSet}
-          onCopyLastSet={copyLastSet}
-          onRemoveSet={removeSet}
-        />
-      ))}
+      <div className="exercise-log-list">
+        {currentLog.exercises.map((exercise) => (
+          <WorkoutExerciseCard
+            key={exercise.id}
+            exercise={exercise}
+            onInputChange={handleInputChange}
+            onAddSet={addSet}
+            onCopyLastSet={copyLastSet}
+            onRemoveSet={removeSet}
+          />
+        ))}
+      </div>
 
       <div className="add-exercise-section">
         <h4 className="sub-heading">Add Extra Exercise</h4>

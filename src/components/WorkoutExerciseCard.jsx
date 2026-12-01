@@ -8,11 +8,19 @@ const WorkoutExerciseCard = memo(({ exercise, onInputChange, onAddSet, onCopyLas
   return (
     <div className="exercise-log-card">
       <div className="card-header">
-        <h3>
-          <Link to={`/exercise/${id}`} state={{ from: '/workout' }} className="exercise-link">
-            {name} <span className="info-icon">ℹ️</span>
-          </Link>
-        </h3>
+        <div className="exercise-heading">
+          <h3>
+            <Link
+              to={`/exercise/${id}`}
+              state={{ from: '/workout' }}
+              className="exercise-link"
+              aria-label={`Open ${name} exercise details`}
+              title={`Open ${name} exercise details`}
+            >
+              <span>{name}</span>
+            </Link>
+          </h3>
+        </div>
         {sets.length > 0 && (
           <button
             type="button"
@@ -20,7 +28,7 @@ const WorkoutExerciseCard = memo(({ exercise, onInputChange, onAddSet, onCopyLas
             onClick={() => onCopyLastSet(id)}
             title="Instant copy last set"
           >
-            🔄 Copy Last Set
+            <span aria-hidden="true">↻</span> Copy Last Set
           </button>
         )}
       </div>
@@ -63,49 +71,58 @@ const WorkoutExerciseCard = memo(({ exercise, onInputChange, onAddSet, onCopyLas
         }}
       >
         <div className="input-group">
-          <input
-            type="number"
-            step="any"
-            inputMode="decimal"
-            placeholder="Weight (kg)"
-            value={newWeight}
-            onChange={(event) => onInputChange(id, "newWeight", event.target.value)}
-          />
-          {isTimedExercise ? (
-            <>
-              <input
-                type="number"
-                min="0"
-                step="1"
-                inputMode="numeric"
-                placeholder="Minutes"
-                aria-label="Minutes"
-                value={newMinutes ?? ""}
-                onChange={(event) => onInputChange(id, "newMinutes", event.target.value)}
-              />
-              <input
-                type="number"
-                min="0"
-                step="1"
-                inputMode="numeric"
-                placeholder="Seconds"
-                aria-label="Seconds"
-                value={newSeconds ?? ""}
-                onChange={(event) => onInputChange(id, "newSeconds", event.target.value)}
-              />
-            </>
-          ) : (
+          <label className="set-field">
             <input
               type="number"
-              min="0"
-              step="1"
-              inputMode="numeric"
-              placeholder="Reps"
-              aria-label="Reps"
-              value={newReps}
-              required={newWeight !== ""}
-              onChange={(event) => onInputChange(id, "newReps", event.target.value)}
+              step="any"
+              inputMode="decimal"
+              placeholder="Weight (kg)"
+              aria-label="Weight (kg)"
+              value={newWeight}
+              onChange={(event) => onInputChange(id, "newWeight", event.target.value)}
             />
+          </label>
+          {isTimedExercise ? (
+            <>
+              <label className="set-field">
+                <input
+                  type="number"
+                  min="0"
+                  step="1"
+                  inputMode="numeric"
+                  placeholder="Minutes"
+                  aria-label="Minutes"
+                  value={newMinutes ?? ""}
+                  onChange={(event) => onInputChange(id, "newMinutes", event.target.value)}
+                />
+              </label>
+              <label className="set-field">
+                <input
+                  type="number"
+                  min="0"
+                  step="1"
+                  inputMode="numeric"
+                  placeholder="Sec"
+                  aria-label="Seconds"
+                  value={newSeconds ?? ""}
+                  onChange={(event) => onInputChange(id, "newSeconds", event.target.value)}
+                />
+              </label>
+            </>
+          ) : (
+            <label className="set-field">
+              <input
+                type="number"
+                min="0"
+                step="1"
+                inputMode="numeric"
+                placeholder="Reps"
+                aria-label="Reps"
+                value={newReps}
+                required={newWeight !== ""}
+                onChange={(event) => onInputChange(id, "newReps", event.target.value)}
+              />
+            </label>
           )}
         </div>
         <button
