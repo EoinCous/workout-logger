@@ -1,9 +1,12 @@
 [
   {
-    "id": "bench-press",
-    "name": "Barbell Bench Press",
+    "id": "bench-press-barbell",
+    "name": "Bench Press - Barbell",
     "muscle": "chest",
-    "secondaryMuscles": ["triceps", "shoulders"],
+    "secondaryMuscles": [
+      "triceps",
+      "shoulders"
+    ],
     "trackingType": "reps",
     "equipment": "Barbell",
     "description": "A compound chest exercise targeting the pectorals, triceps, and front deltoids.",
@@ -19,7 +22,7 @@
     "muscle": "lats",
     "secondaryMuscles": ["biceps", "forearms", "back"],
     "trackingType": "reps",
-    "equipment": "Cable Machine",
+    "equipment": "Cable",
     "description": "Targets the lats and upper back.",
     "tips": [
       "Pull the bar to your upper chest.",
@@ -28,12 +31,12 @@
     ]
   },
   {
-    "id": "seated-cable-row",
-    "name": "Seated Cable Row",
+    "id": "seated-row-cable",
+    "name": "Seated Row - Cable",
     "muscle": "back",
     "secondaryMuscles": ["lats", "biceps", "forearms"],
     "trackingType": "reps",
-    "equipment": "Cable Machine",
+    "equipment": "Cable",
     "description": "A horizontal pulling exercise that targets the middle back and lats.",
     "tips": [
       "Keep your back straight and chest up.",
@@ -42,8 +45,8 @@
     ]
   },
   {
-    "id": "single-arm-dumbbell-row",
-    "name": "Single Arm Dumbbell Row",
+    "id": "single-arm-row",
+    "name": "Single-Arm Row",
     "muscle": "lats",
     "secondaryMuscles": ["biceps", "forearms", "back"],
     "trackingType": "reps",
@@ -56,12 +59,12 @@
     ]
   },
   {
-    "id": "face-pulls",
-    "name": "Face Pulls",
+    "id": "face-pull",
+    "name": "Face Pull",
     "muscle": "rear_delts",
     "secondaryMuscles": ["traps", "shoulders", "back"],
     "trackingType": "reps",
-    "equipment": "Cable Machine",
+    "equipment": "Cable",
     "description": "A shoulder and upper back exercise focused on the rear deltoids and traps.",
     "tips": [
       "Use a rope attachment and pull towards your forehead.",
@@ -70,12 +73,12 @@
     ]
   },
   {
-    "id": "dumbbell-bicep-curls",
-    "name": "Dumbbell Bicep Curls",
+    "id": "bicep-curl-dumbbell",
+    "name": "Bicep Curl - Dumbbell",
     "muscle": "biceps",
     "secondaryMuscles": ["forearms"],
     "trackingType": "reps",
-    "equipment": "Dumbbells",
+    "equipment": "Dumbbell",
     "description": "An isolation exercise targeting the biceps.",
     "tips": [
       "Keep your elbows close to your sides.",
@@ -84,12 +87,26 @@
     ]
   },
   {
-    "id": "cable-rope-hammer-curls",
-    "name": "Cable Rope Hammer Curls",
+    "id": "hammer-curl-dumbbell",
+    "name": "Hammer Curl - Dumbbell",
     "muscle": "biceps",
     "secondaryMuscles": ["forearms"],
     "trackingType": "reps",
-    "equipment": "Cable Machine",
+    "equipment": "Dumbbell",
+    "description": "An isolation exercise targeting the biceps, brachialis, and forearms using a neutral grip with dumbbells.",
+    "tips": [
+      "Hold dumbbells with your palms facing each other (neutral grip) throughout the movement.",
+      "Keep your elbows pinned close to your sides to prevent shoulder momentum from taking over.",
+      "Squeeze hard at peak contraction before controlling the dumbbells back down slowly."
+    ]
+  },
+  {
+    "id": "hammer-curl-cable",
+    "name": "Hammer Curl - Cable",
+    "muscle": "biceps",
+    "secondaryMuscles": ["forearms"],
+    "trackingType": "reps",
+    "equipment": "Cable",
     "description": "Targets the biceps and brachialis using a neutral grip.",
     "tips": [
       "Use a rope attachment and keep wrists neutral.",
@@ -98,12 +115,12 @@
     ]
   },
   {
-    "id": "dumbbell-bench-press",
-    "name": "Dumbbell Bench Press",
+    "id": "bench-press-dumbbell",
+    "name": "Bench Press - Dumbbell",
     "muscle": "chest",
     "secondaryMuscles": ["triceps", "shoulders"],
     "trackingType": "reps",
-    "equipment": "Dumbbells",
+    "equipment": "Dumbbell",
     "description": "A compound chest exercise that also targets shoulders and triceps.",
     "tips": [
       "Lower dumbbells to chest level slowly.",
@@ -112,8 +129,8 @@
     ]
   },
   {
-    "id": "machine-incline-chest-press",
-    "name": "Machine Incline Chest Press",
+    "id": "incline-press-machine",
+    "name": "Incline Press - Machine",
     "muscle": "chest",
     "secondaryMuscles": ["shoulders", "triceps"],
     "trackingType": "reps",
@@ -126,26 +143,12 @@
     ]
   },
   {
-    "id": "seated-dumbbell-shoulder-press",
-    "name": "Seated Dumbbell Shoulder Press",
-    "muscle": "shoulders",
-    "secondaryMuscles": ["triceps", "chest"],
-    "trackingType": "reps",
-    "equipment": "Dumbbells",
-    "description": "Targets the front and side deltoids while stabilizing the core.",
-    "tips": [
-      "Start with dumbbells at ear level.",
-      "Avoid arching your lower back.",
-      "Press up in a straight line."
-    ]
-  },
-  {
-    "id": "cable-lateral-raises",
-    "name": "Cable Lateral Raises",
+    "id": "lateral-raise-cable",
+    "name": "Lateral Raise - Cable",
     "muscle": "shoulders",
     "secondaryMuscles": ["traps"],
     "trackingType": "reps",
-    "equipment": "Cable Machine",
+    "equipment": "Cable",
     "description": "An isolation exercise for the lateral deltoids.",
     "tips": [
       "Raise the cable to shoulder height.",
@@ -154,12 +157,12 @@
     ]
   },
   {
-    "id": "tricep-pushdowns",
-    "name": "Tricep Pushdowns",
+    "id": "tricep-pushdown",
+    "name": "Tricep Pushdown",
     "muscle": "triceps",
     "secondaryMuscles": ["shoulders"],
     "trackingType": "reps",
-    "equipment": "Cable Machine",
+    "equipment": "Cable",
     "description": "An isolation movement for the triceps using a rope or straight bar.",
     "tips": [
       "Keep your elbows locked at your sides.",
@@ -168,22 +171,22 @@
     ]
   },
   {
-    "id": "dumbbell-skullcrushers",
-    "name": "Dumbbell Skullcrushers",
+    "id": "skullcrusher-dumbbell",
+    "name": "Skullcrusher - Dumbbell",
     "muscle": "triceps",
     "secondaryMuscles": ["shoulders"],
     "trackingType": "reps",
-    "equipment": "Dumbbells",
+    "equipment": "Dumbbell",
     "description": "Targets the long head of the triceps during elbow extension.",
     "tips": [
       "Lower the dumbbells slowly to the sides of your head.",
       "Keep upper arms stationary.",
-      "Don’t let the elbows flare out."
+      "Donâ€™t let the elbows flare out."
     ]
   },
   {
-    "id": "dumbbell-goblet-squats",
-    "name": "Dumbbell Goblet Squats",
+    "id": "goblet-squat",
+    "name": "Goblet Squat",
     "muscle": "quads",
     "secondaryMuscles": ["glutes", "hamstrings", "core"],
     "trackingType": "reps",
@@ -196,12 +199,12 @@
     ]
   },
   {
-    "id": "dumbbell-rdls",
-    "name": "Dumbbell Romanian Deadlifts",
+    "id": "romanian-deadlift-dumbbell",
+    "name": "Romanian Deadlift - Dumbbell",
     "muscle": "hamstrings",
     "secondaryMuscles": ["glutes", "back", "forearms"],
     "trackingType": "reps",
-    "equipment": "Dumbbells",
+    "equipment": "Dumbbell",
     "description": "A hip-hinge movement that targets hamstrings and glutes.",
     "tips": [
       "Keep a slight bend in the knees.",
@@ -210,12 +213,12 @@
     ]
   },
   {
-    "id": "dumbbell-bulgarian-split-squats",
-    "name": "Dumbbell Bulgarian Split Squats",
+    "id": "bulgarian-split-squat",
+    "name": "Bulgarian Split Squat",
     "muscle": "glutes",
     "secondaryMuscles": ["quads", "hamstrings", "adductors"],
     "trackingType": "reps",
-    "equipment": "Dumbbells",
+    "equipment": "Dumbbell",
     "description": "Unilateral lower body exercise that targets glutes, quads, and hamstrings.",
     "tips": [
       "Keep your front foot flat and knee aligned.",
@@ -224,22 +227,36 @@
     ]
   },
   {
-    "id": "leg-curl-machine",
-    "name": "Leg Curl Machine",
+    "id": "leg-curl-seated",
+    "name": "Leg Curl - Seated",
     "muscle": "hamstrings",
     "secondaryMuscles": ["glutes", "calves"],
     "trackingType": "reps",
     "equipment": "Machine",
-    "description": "An isolation exercise focusing on the hamstrings.",
+    "description": "A machine isolation exercise targeting the hamstrings in a hip-flexed, stretched position.",
     "tips": [
-      "Adjust the pad to rest just above the heels.",
-      "Squeeze at the top of the curl.",
-      "Control the weight back down."
+      "Adjust the lap pad tightly against your thighs to prevent your hips from lifting.",
+      "Position the lower leg pad just below the calf muscles and above the Achilles tendon.",
+      "Curl your heels back smoothly and pause briefly at peak contraction before controlling the negative."
     ]
   },
   {
-    "id": "leg-extension-machine",
-    "name": "Leg Extension Machine",
+    "id": "leg-curl-lying",
+    "name": "Leg Curl - Lying",
+    "muscle": "hamstrings",
+    "secondaryMuscles": ["glutes", "calves"],
+    "trackingType": "reps",
+    "equipment": "Machine",
+    "description": "A prone machine isolation exercise targeting the hamstrings throughout full knee flexion.",
+    "tips": [
+      "Align your knees directly with the pivot axis of the machine.",
+      "Keep your hips pressed firmly into the bench throughout the movement to avoid hyperextending your lower back.",
+      "Pull your toes toward your shins slightly to maximize hamstring engagement over calf contribution."
+    ]
+  },
+  {
+    "id": "leg-extension",
+    "name": "Leg Extension",
     "muscle": "quads",
     "secondaryMuscles": [],
     "trackingType": "reps",
@@ -252,12 +269,12 @@
     ]
   },
   {
-    "id": "cable-glute-kickbacks",
-    "name": "Cable Glute Kickbacks",
+    "id": "glute-kickback",
+    "name": "Glute Kickback",
     "muscle": "glutes",
     "secondaryMuscles": ["hamstrings"],
     "trackingType": "reps",
-    "equipment": "Cable Machine",
+    "equipment": "Cable",
     "description": "Targets the gluteus maximus in a hip extension movement.",
     "tips": [
       "Use an ankle strap and maintain balance.",
@@ -266,8 +283,8 @@
     ]
   },
   {
-    "id": "seated-calf-raises",
-    "name": "Seated Calf Raises",
+    "id": "seated-calf-raise",
+    "name": "Seated Calf Raise",
     "muscle": "calves",
     "secondaryMuscles": [],
     "trackingType": "reps",
@@ -280,12 +297,12 @@
     ]
   },
   {
-    "id": "standing-calf-raises",
-    "name": "Standing Calf Raises",
+    "id": "standing-calf-raise",
+    "name": "Standing Calf Raise",
     "muscle": "calves",
     "secondaryMuscles": [],
     "trackingType": "reps",
-    "equipment": "Bodyweight / Dumbbell / Machine",
+    "equipment": "Dumbbell",
     "description": "Targets the entire calf complex, with a major emphasis on the larger gastrocnemius muscle.",
     "tips": [
       "Keep your legs straight but avoid locking out your knees.",
@@ -294,8 +311,8 @@
     ]
   },
   {
-    "id": "v-ups",
-    "name": "V Ups",
+    "id": "v-up",
+    "name": "V-Up",
     "muscle": "core",
     "secondaryMuscles": ["obliques"],
     "trackingType": "reps",
@@ -308,12 +325,12 @@
     ]
   },
   {
-    "id": "russian-twists",
-    "name": "Russian Twists",
+    "id": "russian-twist",
+    "name": "Russian Twist",
     "muscle": "obliques",
     "secondaryMuscles": ["core"],
     "trackingType": "reps",
-    "equipment": "Bodyweight / Kettlebell",
+    "equipment": "Bodyweight",
     "description": "Targets the core.",
     "tips": [
       "Lift feet and back slightly off the ground.",
@@ -321,12 +338,12 @@
     ]
   },
   {
-    "id": "cable-crossovers",
-    "name": "Cable Crossovers",
+    "id": "cable-crossover",
+    "name": "Cable Crossover",
     "muscle": "chest",
     "secondaryMuscles": ["shoulders"],
     "trackingType": "reps",
-    "equipment": "Cable Machine",
+    "equipment": "Cable",
     "description": "An isolation chest exercise targeting the inner pectorals.",
     "tips": [
       "Start with cables high and arms outstretched.",
@@ -336,7 +353,7 @@
   },
   {
     "id": "chin-up",
-    "name": "Chin Up",
+    "name": "Chin-Up",
     "muscle": "lats",
     "secondaryMuscles": ["biceps", "forearms", "back"],
     "trackingType": "reps",
@@ -349,8 +366,8 @@
     ]
   },
   {
-    "id": "deadlift",
-    "name": "Deadlift",
+    "id": "deadlift-barbell",
+    "name": "Deadlift - Barbell",
     "muscle": "hamstrings",
     "secondaryMuscles": ["glutes", "back", "forearms", "quads", "traps"],
     "trackingType": "reps",
@@ -363,8 +380,8 @@
     ]
   },
   {
-    "id": "hanging-leg-raises",
-    "name": "Hanging Leg Raises",
+    "id": "hanging-leg-raise",
+    "name": "Hanging Leg Raise",
     "muscle": "core",
     "secondaryMuscles": ["forearms"],
     "trackingType": "reps",
@@ -377,8 +394,8 @@
     ]
   },
   {
-    "id": "hip-thrusts",
-    "name": "Hip Thrusts",
+    "id": "hip-thrust",
+    "name": "Hip Thrust",
     "muscle": "glutes",
     "secondaryMuscles": ["hamstrings"],
     "trackingType": "reps",
@@ -391,17 +408,31 @@
     ]
   },
   {
-    "id": "lunges",
-    "name": "Lunges",
+    "id": "lunge-dumbbell",
+    "name": "Lunge - Dumbbell",
     "muscle": "quads",
     "secondaryMuscles": ["glutes", "hamstrings", "calves"],
     "trackingType": "reps",
-    "equipment": "Bodyweight / Dumbbell",
-    "description": "A unilateral lower body movement targeting glutes, quads, and hamstrings.",
+    "equipment": "Dumbbell",
+    "description": "A weighted unilateral leg exercise performed holding dumbbells at your sides to overload the quads and glutes.",
     "tips": [
-      "Keep torso upright.",
-      "Step forward and lower until both knees are at 90 degrees.",
-      "Push through the front heel to return."
+      "Hold a dumbbell in each hand with arms extended at your sides and a neutral grip.",
+      "Take a controlled step forward, keeping your front heel flat on the floor throughout the movement.",
+      "Drive firmly through your front leg to return to the starting position without swinging the weights."
+    ]
+  },
+  {
+    "id": "lunge-barbell",
+    "name": "Lunge - Barbell",
+    "muscle": "quads",
+    "secondaryMuscles": ["glutes", "hamstrings", "calves"],
+    "trackingType": "reps",
+    "equipment": "Barbell",
+    "description": "A heavy unilateral lower-body exercise with a barbell across your upper back to challenge quad strength and core stability.",
+    "tips": [
+      "Position the barbell across your upper traps as you would for a back squat.",
+      "Brace your core tightly to keep your spine neutral throughout the stride.",
+      "Control your descent to avoid banging your back knee into the floor."
     ]
   },
   {
@@ -419,22 +450,36 @@
     ]
   },
   {
-    "id": "preacher-curls",
-    "name": "Preacher Curls",
+    "id": "preacher-curl-ez-bar",
+    "name": "Preacher Curl - EZ Bar",
     "muscle": "biceps",
     "secondaryMuscles": ["forearms"],
     "trackingType": "reps",
-    "equipment": "EZ Bar / Machine",
-    "description": "Isolation movement targeting the biceps with arm support.",
+    "equipment": "EZ Bar",
+    "description": "An isolation exercise that stabilizes the upper arms on a bench pad to isolate the biceps using an EZ bar.",
     "tips": [
-      "Keep upper arms fixed against the pad.",
-      "Lower the bar slowly.",
-      "Squeeze at the top."
+      "Keep your upper arms and chest pressed firmly against the pad throughout the movement.",
+      "Lower the bar under control until your elbows are extended without locking them out hard at the bottom.",
+      "Squeeze your biceps hard at the top without allowing your elbows to drift forward off the pad."
     ]
   },
   {
-    "id": "pull-ups",
-    "name": "Pull Up",
+    "id": "preacher-curl-dumbbell",
+    "name": "Preacher Curl - Dumbbell",
+    "muscle": "biceps",
+    "secondaryMuscles": ["forearms"],
+    "trackingType": "reps",
+    "equipment": "Dumbbell",
+    "description": "A unilateral isolation movement using a preacher bench to target each bicep independently.",
+    "tips": [
+      "Anchor your triceps flat against the preacher pad to eliminate momentum.",
+      "Rotate (supinate) your wrist outward as you curl to maximize peak bicep contraction.",
+      "Lower the dumbbell in a slow, controlled negative before driving back up."
+    ]
+  },
+  {
+    "id": "pull-up",
+    "name": "Pull-Up",
     "muscle": "lats",
     "secondaryMuscles": ["biceps", "back", "forearms"],
     "trackingType": "reps",
@@ -447,8 +492,8 @@
     ]
   },
   {
-    "id": "push-ups",
-    "name": "Push Ups",
+    "id": "push-up",
+    "name": "Push-Up",
     "muscle": "chest",
     "secondaryMuscles": ["triceps", "shoulders", "core"],
     "trackingType": "reps",
@@ -461,12 +506,12 @@
     ]
   },
   {
-    "id": "reverse-curls",
-    "name": "Reverse Curls",
+    "id": "reverse-curl",
+    "name": "Reverse Curl",
     "muscle": "forearms",
     "secondaryMuscles": ["biceps"],
     "trackingType": "reps",
-    "equipment": "Barbell / EZ Bar",
+    "equipment": "EZ Bar",
     "description": "Targets the brachialis and forearms using a pronated grip.",
     "tips": [
       "Use an overhand grip.",
@@ -475,12 +520,12 @@
     ]
   },
   {
-    "id": "standing-cable-curls",
-    "name": "Standing Cable Curls",
+    "id": "bicep-curl-cable",
+    "name": "Bicep Curl - Cable",
     "muscle": "biceps",
     "secondaryMuscles": ["forearms"],
     "trackingType": "reps",
-    "equipment": "Cable Machine",
+    "equipment": "Cable",
     "description": "An isolation exercise for biceps with constant tension.",
     "tips": [
       "Keep elbows stationary.",
@@ -489,8 +534,8 @@
     ]
   },
   {
-    "id": "front-dumbbell-squat",
-    "name": "Front Dumbbell Squat",
+    "id": "front-squat-dumbbell",
+    "name": "Front Squat - Dumbbell",
     "muscle": "quads",
     "secondaryMuscles": ["core", "glutes", "hamstrings"],
     "trackingType": "reps",
@@ -503,12 +548,12 @@
     ]
   },
   {
-    "id": "dumbbell-incline-press",
-    "name": "Dumbbell Incline Press",
+    "id": "incline-press-dumbbell",
+    "name": "Incline Press - Dumbbell",
     "muscle": "chest",
     "secondaryMuscles": ["shoulders", "triceps"],
     "trackingType": "reps",
-    "equipment": "Dumbbell / Bench",
+    "equipment": "Dumbbell",
     "description": "A compound pressing movement performed on an incline bench to target the upper chest and shoulders.",
     "tips": [
       "Set the bench to a 30–45° incline.",
@@ -517,12 +562,12 @@
     ]
   },
   {
-    "id": "front-raises",
-    "name": "Front Raises",
+    "id": "front-raise",
+    "name": "Front Raise",
     "muscle": "shoulders",
     "secondaryMuscles": ["traps"],
     "trackingType": "reps",
-    "equipment": "Dumbbell / Plate / Cable",
+    "equipment": "Dumbbell",
     "description": "An isolation exercise that targets the front deltoids by lifting the weights in front of the body.",
     "tips": [
       "Keep a slight bend in your elbows.",
@@ -531,22 +576,36 @@
     ]
   },
   {
-    "id": "overhead-tricep-extensions",
-    "name": "Overhead Tricep Extensions",
+    "id": "overhead-tricep-extension-cable",
+    "name": "Overhead Tricep Extension - Cable",
     "muscle": "triceps",
     "secondaryMuscles": ["shoulders"],
     "trackingType": "reps",
-    "equipment": "Dumbbell / Cable / EZ Bar",
-    "description": "An isolation movement focusing on the long head of the triceps by extending the arms overhead.",
+    "equipment": "Cable",
+    "description": "A cable isolation exercise targeting the long head of the triceps overhead with continuous tension.",
     "tips": [
-      "Keep your elbows close to your head.",
-      "Lower the weight slowly behind your head.",
+      "Set a rope or handle attachment low and face away from the cable stack with a staggered stance.",
+      "Keep your upper arms steady and elbows tucked close to your head.",
+      "Extend your elbows smoothly without arching your lower back, then control the return."
+    ]
+  },
+  {
+    "id": "overhead-tricep-extension-dumbbell",
+    "name": "Overhead Tricep Extension - Dumbbell",
+    "muscle": "triceps",
+    "secondaryMuscles": ["shoulders"],
+    "trackingType": "reps",
+    "equipment": "Dumbbell",
+    "description": "A dumbbell isolation movement focusing on the long head of the triceps by extending overhead.",
+    "tips": [
+      "Keep your elbows close to your head throughout the rep.",
+      "Lower the weight slowly behind your head to get a deep stretch.",
       "Fully extend your arms at the top for a strong contraction."
     ]
   },
   {
-    "id": "dumbbell-lateral-raise",
-    "name": "Dumbbell Lateral Raise",
+    "id": "lateral-raise-dumbbell",
+    "name": "Lateral Raise - Dumbbell",
     "muscle": "shoulders",
     "secondaryMuscles": ["traps"],
     "trackingType": "reps",
@@ -559,22 +618,36 @@
     ]
   },
   {
-    "id": "bent-over-dumbbell-reverse-fly",
-    "name": "Bent-Over Dumbbell Reverse Fly",
+    "id": "reverse-fly-machine",
+    "name": "Reverse Fly - Machine",
+    "muscle": "rear_delts",
+    "secondaryMuscles": ["back"],
+    "trackingType": "reps",
+    "equipment": "Machine",
+    "description": "A chest-supported machine isolation exercise targeting the posterior deltoids with continuous stack resistance.",
+    "tips": [
+      "Adjust the seat height so the machine handles sit level with your shoulders.",
+      "Press your chest firmly against the pad to prevent using momentum or arching your back.",
+      "Drive your hands outward and back in a smooth arc, squeezing your rear delts at full extension."
+    ]
+  },
+  {
+    "id": "bent-over-reverse-fly-dumbbell",
+    "name": "Bent-Over Reverse Fly - Dumbbell",
     "muscle": "rear_delts",
     "secondaryMuscles": ["back", "traps"],
     "trackingType": "reps",
     "equipment": "Dumbbell",
-    "description": "An isolation exercise that targets the rear deltoids and upper back by moving the arms outward in a bent-over position.",
+    "description": "A hip-hinged rear deltoid isolation exercise using dumbbells to target the posterior shoulders and upper back.",
     "tips": [
-      "Keep a slight bend in your elbows throughout the movement.",
-      "Maintain a flat back and neutral spine.",
-      "Raise the dumbbells until your arms are parallel to the floor, then lower them slowly."
+      "Hinge at the hips until your torso is nearly parallel to the floor with a flat spine.",
+      "Maintain a slight bend in your elbows as you raise the dumbbells out to the sides.",
+      "Focus on pulling with your rear delts rather than squeezing your shoulder blades together at the top."
     ]
   },
   {
-    "id": "dumbbell-shrug",
-    "name": "Dumbbell Shrug",
+    "id": "shrug-dumbbell",
+    "name": "Shrug - Dumbbell",
     "muscle": "traps",
     "secondaryMuscles": ["forearms"],
     "trackingType": "reps",
@@ -587,8 +660,8 @@
     ]
   },
   {
-    "id": "barbell-rows",
-    "name": "Barbell Rows",
+    "id": "row-barbell",
+    "name": "Row - Barbell",
     "muscle": "back",
     "secondaryMuscles": ["biceps", "forearms", "lats", "traps"],
     "trackingType": "reps",
@@ -602,8 +675,8 @@
     ]
   },
   {
-    "id": "barbell-shoulder-press",
-    "name": "Barbell Shoulder Press",
+    "id": "shoulder-press-barbell",
+    "name": "Shoulder Press - Barbell",
     "muscle": "shoulders",
     "secondaryMuscles": ["triceps", "chest"],
     "trackingType": "reps",
@@ -617,12 +690,40 @@
     ]
   },
   {
-    "id": "decline-sit-ups",
-    "name": "Decline Sit-Ups",
+    "id": "shoulder-press-dumbbell",
+    "name": "Shoulder Press - Dumbbell",
+    "muscle": "shoulders",
+    "secondaryMuscles": ["triceps", "chest"],
+    "trackingType": "reps",
+    "equipment": "Dumbbell",
+    "description": "Targets the front and side deltoids while stabilizing the core.",
+    "tips": [
+      "Start with dumbbells at ear level.",
+      "Avoid arching your lower back.",
+      "Press up in a straight line."
+    ]
+  },
+  {
+    "id": "shoulder-press-machine",
+    "name": "Shoulder Press - Machine",
+    "muscle": "shoulders",
+    "secondaryMuscles": ["triceps", "chest"],
+    "trackingType": "reps",
+    "equipment": "Machine",
+    "description": "A selectorised or plate-loaded overhead press machine that isolates the anterior and lateral deltoids with a guided path of motion.",
+    "tips": [
+      "Adjust the seat height so the handles align roughly with shoulder level at the bottom of the movement.",
+      "Keep your back flat against the pad and drive through your elbows to press the handles overhead.",
+      "Lower the handles slowly under control without letting the weight stack slam at the bottom."
+    ]
+  },
+  {
+    "id": "decline-sit-up",
+    "name": "Decline Sit-Up",
     "muscle": "core",
     "secondaryMuscles": [],
     "trackingType": "reps",
-    "equipment": "Decline Bench",
+    "equipment": "Bodyweight",
     "description": "An abdominal exercise that increases resistance by positioning the torso below hip height.",
     "tips": [
       "Secure your feet at the top of the decline bench.",
@@ -632,8 +733,8 @@
     ]
   },
   {
-    "id": "barbell-rdls",
-    "name": "Barbell Romanian Deadlifts",
+    "id": "romanian-deadlift-barbell",
+    "name": "Romanian Deadlift - Barbell",
     "muscle": "hamstrings",
     "secondaryMuscles": ["glutes", "back", "forearms"],
     "trackingType": "reps",
@@ -647,8 +748,8 @@
     ]
   },
   {
-    "id": "barbell-back-squat",
-    "name": "Barbell Back Squat",
+    "id": "back-squat",
+    "name": "Back Squat",
     "muscle": "quads",
     "secondaryMuscles": ["glutes", "hamstrings", "core", "adductors"],
     "trackingType": "reps",
@@ -667,7 +768,7 @@
     "muscle": "quads",
     "secondaryMuscles": ["glutes", "hamstrings"],
     "trackingType": "reps",
-    "equipment": "Leg Press Machine",
+    "equipment": "Machine",
     "description": "A machine-based compound exercise that targets the quadriceps with support for the lower back and hips.",
     "tips": [
       "Place feet shoulder-width apart on the platform.",
@@ -677,12 +778,12 @@
     ]
   },
   {
-    "id": "ez-bar-skullcrushers",
-    "name": "EZ Bar Skullcrushers",
+    "id": "skullcrusher-ez-bar",
+    "name": "Skullcrusher - EZ Bar",
     "muscle": "triceps",
     "secondaryMuscles": ["shoulders"],
     "trackingType": "reps",
-    "equipment": "EZ Curl Bar",
+    "equipment": "EZ Bar",
     "description": "An isolation tricep exercise that targets the long head by lowering an EZ bar toward the forehead or behind the head.",
     "tips": [
       "Lie flat on a bench and grip the EZ bar on the angled handles.",
@@ -693,7 +794,7 @@
   },
   {
     "id": "ab-crunch-machine",
-    "name": "Ab Crunch Machine",
+    "name": "Ab Crunch - Machine",
     "muscle": "core",
     "secondaryMuscles": ["obliques"],
     "trackingType": "reps",
@@ -720,12 +821,12 @@
     ]
   },
   {
-    "id": "farmer-carries",
-    "name": "Farmer Carries",
+    "id": "farmer-carry",
+    "name": "Farmer Carry",
     "muscle": "forearms",
     "secondaryMuscles": ["traps", "core"],
     "trackingType": "time",
-    "equipment": "Dumbbells / Kettlebells",
+    "equipment": "Dumbbell",
     "description": "A powerful compound carry exercise designed to build total-body strength, grip endurance, upper back stability, and core integrity.",
     "tips": [
       "Select heavy dumbbells or kettlebells that challenge your grip without compromising your posture.",
@@ -739,7 +840,7 @@
     "muscle": "adductors",
     "secondaryMuscles": ["core", "obliques", "glutes"],
     "trackingType": "time",
-    "equipment": "Bench / Bodyweight",
+    "equipment": "Bodyweight",
     "description": "An advanced isometric bodyweight exercise that intensely targets the adductors (inner thighs) while building powerful core and pelvic stability.",
     "tips": [
       "Place your top foot or ankle firmly on top of a flat bench, with your bottom leg resting underneath or tucked.",
@@ -754,7 +855,7 @@
     "muscle": "forearms",
     "secondaryMuscles": ["lats", "shoulders", "core"],
     "trackingType": "time",
-    "equipment": "Pull-up Bar",
+    "equipment": "Bodyweight",
     "description": "A grip-endurance exercise performed by hanging from a bar with straight arms.",
     "tips": [
       "Grip the bar securely with your hands about shoulder-width apart.",

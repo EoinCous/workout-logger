@@ -102,7 +102,7 @@ const WorkoutExerciseCard = memo(({ exercise, onInputChange, onAddSet, onCopyLas
                   min="0"
                   step="1"
                   inputMode="numeric"
-                  placeholder="Sec"
+                  placeholder="Seconds"
                   aria-label="Seconds"
                   value={newSeconds ?? ""}
                   onChange={(event) => onInputChange(id, "newSeconds", event.target.value)}
