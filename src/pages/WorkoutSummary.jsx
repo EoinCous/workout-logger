@@ -10,6 +10,22 @@ import { useWorkout } from '../context/WorkoutContext';
 const formatDuration = (seconds) =>
   `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 
+const formatWorkoutForClipboard = (workout, exercises) => {
+  const workoutType = workout.type.charAt(0).toUpperCase() + workout.type.slice(1);
+  const exerciseDetails = exercises.map((exercise) => [
+    exercise.name,
+    ...exercise.sets.map((set, index) => {
+      const weight = set.weight ? `${set.weight} kg` : 'Weight not recorded';
+      const measure = exercise.trackingType === 'time'
+        ? formatDuration(set.seconds)
+        : `${set.reps} reps`;
+      return `  Set ${index + 1}: ${weight} | ${measure}`;
+    }),
+  ].join('\n'));
+
+  return [`${workoutType} Workout`, ...exerciseDetails].join('\n\n');
+};
+
 const WorkoutSummary = () => {
   const location = useLocation();
   const workout = location.state?.workout;
@@ -21,9 +37,35 @@ const WorkoutSummary = () => {
   const [templateName, setTemplateName] = useState("");
   const [isSavingTemplate, setIsSavingTemplate] = useState(false);
   const [templateFeedback, setTemplateFeedback] = useState({ type: '', message: '' });
+  const [isCopyingWorkout, setIsCopyingWorkout] = useState(false);
+  const [copyFeedback, setCopyFeedback] = useState({ type: '', message: '' });
   const hydratedExercises = useMemo(() => {
     return workout ? hydrateExercises(workout.exercises) : [];
   }, [workout]);
+
+  const handleCopyWorkout = async () => {
+    setIsCopyingWorkout(true);
+    setCopyFeedback({ type: '', message: '' });
+
+    try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error('Clipboard access is unavailable.');
+      }
+
+      await navigator.clipboard.writeText(
+        formatWorkoutForClipboard(workout, hydratedExercises),
+      );
+      setCopyFeedback({ type: 'success', message: 'Workout copied to clipboard.' });
+    } catch (error) {
+      console.error(error);
+      setCopyFeedback({
+        type: 'error',
+        message: 'Unable to copy workout. Check clipboard permissions and try again.',
+      });
+    } finally {
+      setIsCopyingWorkout(false);
+    }
+  };
 
   const stats = useMemo(() => {
     if (!workout) return { volume: 0, sets: 0, duration: 0 };
@@ -188,14 +230,27 @@ const WorkoutSummary = () => {
           </div>
         )}
 
-        {/* Template Section */}
-        <div className="template-save-section">
+        <div className="summary-actions">
+          <div className="copy-workout-section">
+            <button
+              className="copy-workout-btn"
+              onClick={handleCopyWorkout}
+              disabled={isCopyingWorkout}
+            >
+              {isCopyingWorkout ? 'Copying...' : 'Copy Workout Results'}
+            </button>
+            {copyFeedback.message && (
+              <p className={`template-feedback-msg ${copyFeedback.type}`} role="status">
+                {copyFeedback.message}
+              </p>
+            )}
+          </div>
           {!showTemplateInput && templateFeedback.type !== 'success' && (
             <button 
               className="save-template-trigger-btn"
               onClick={() => setShowTemplateInput(true)}
             >
-              💾 Save Workout as Template
+              Save Workout as Template
             </button>
           )}
 

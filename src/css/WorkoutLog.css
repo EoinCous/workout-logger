@@ -472,16 +472,6 @@
     grid-template-columns: 38px minmax(58px, 1fr) minmax(64px, 1fr) 48px;
   }
 
-  .action-footer {
-    position: sticky;
-    bottom: calc(64px + env(safe-area-inset-bottom));
-    z-index: 2;
-    padding: 0.65rem;
-    border: 1px solid var(--border-color, #334155);
-    border-radius: 16px;
-    background: color-mix(in srgb, var(--bg-card, #1e293b) 94%, transparent);
-    backdrop-filter: blur(12px);
-  }
 }
 
 @media (max-width: 380px) {

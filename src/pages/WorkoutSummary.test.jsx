@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 
@@ -39,7 +39,17 @@ vi.mock('../supabase/supabaseWorkoutService', () => ({
 
 import WorkoutSummary from './WorkoutSummary';
 
-afterEach(cleanup);
+const originalClipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
+
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+  if (originalClipboard) {
+    Object.defineProperty(navigator, 'clipboard', originalClipboard);
+  } else {
+    delete navigator.clipboard;
+  }
+});
 
 const renderSummary = (workout) => render(
   <MemoryRouter initialEntries={[{ pathname: '/workout-summary', state: { workout } }]}>
@@ -50,6 +60,55 @@ const renderSummary = (workout) => render(
 );
 
 describe('WorkoutSummary', () => {
+  it('copies exercises and their set details to the clipboard', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText },
+    });
+
+    renderSummary({
+      date: '2026-10-31T10:00:00.000Z',
+      completedAt: '2026-10-31T11:00:00.000Z',
+      type: 'full',
+      exercises: [
+        { id: 'farmer-carry', sets: [{ weight: '20', seconds: 90 }] },
+        { id: 'bench-press-barbell', sets: [{ weight: '80', reps: '8' }] },
+      ],
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Copy Workout Details' }));
+
+    await waitFor(() => {
+      expect(writeText).toHaveBeenCalledWith(
+        'Full Workout\n\nFarmer Carry\n  Set 1: 20 kg | 1:30\n\nBench Press - Barbell\n  Set 1: 80 kg | 8 reps',
+      );
+      expect(screen.getByRole('status').textContent).toBe('Workout copied to clipboard.');
+    });
+  });
+
+  it('shows an error when the workout cannot be copied', async () => {
+    const writeText = vi.fn().mockRejectedValue(new Error('Permission denied'));
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText },
+    });
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    renderSummary({
+      date: '2026-10-31T10:00:00.000Z',
+      completedAt: '2026-10-31T11:00:00.000Z',
+      type: 'full',
+      exercises: [],
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Copy Workout Details' }));
+
+    await waitFor(() => {
+      expect(screen.getByRole('status').textContent).toContain('Unable to copy workout.');
+    });
+  });
+
   it('shows only personal bests achieved in the summarized workout', () => {
     renderSummary({
       date: '2026-10-31T10:00:00.000Z',

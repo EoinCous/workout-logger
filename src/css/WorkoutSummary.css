@@ -217,40 +217,89 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* --- Save Template Section --- */
+/* --- Workout Actions --- */
 
-.template-save-section {
+.summary-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem;
   margin-top: 2rem;
   padding-top: 1.5rem;
-  border-top: 2px dashed #333;
+  border-top: 1px solid #333;
+}
+
+.copy-workout-section {
   display: flex;
+  min-width: 0;
   flex-direction: column;
+  gap: 0.75rem;
+}
+
+.copy-workout-btn,
+.save-template-trigger-btn {
+  display: inline-flex;
+  width: 100%;
+  min-height: 52px;
   align-items: center;
-  gap: 1rem;
+  justify-content: center;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.copy-workout-btn {
+  color: white;
+  background-color: var(--colouraccent, #3b82f6);
+  border: 1px solid var(--colouraccent, #3b82f6);
+  box-shadow: 0 5px 16px rgba(59, 130, 246, 0.24);
+}
+
+.copy-workout-btn:hover:not(:disabled) {
+  background-color: #2563eb;
+  border-color: #2563eb;
+  box-shadow: 0 7px 20px rgba(59, 130, 246, 0.32);
+  transform: translateY(-1px);
 }
 
 .save-template-trigger-btn {
-  background-color: transparent;
-  color: var(--colouraccent, #3b82f6);
-  border: 2px solid var(--colouraccent, #3b82f6);
-  padding: 0.8rem 1.5rem;
-  border-radius: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  width: 100%;
-  max-width: 300px;
+  color: #e2e8f0;
+  background-color: #222;
+  border: 1px solid #444;
 }
 
 .save-template-trigger-btn:hover {
-  background-color: var(--colouraccent, #3b82f6);
   color: white;
+  background-color: #2a3545;
+  border-color: var(--colouraccent, #3b82f6);
+  transform: translateY(-1px);
+}
+
+.copy-workout-btn:focus-visible,
+.save-template-trigger-btn:focus-visible {
+  outline: 3px solid rgba(59, 130, 246, 0.55);
+  outline-offset: 3px;
+}
+
+.copy-workout-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
 /* Input Container */
 .template-input-container {
+  grid-column: 1 / -1;
   width: 100%;
-  max-width: 400px;
+  max-width: none;
   background: #1a1a1a;
   padding: 1.5rem;
   border-radius: 16px;
@@ -312,6 +361,17 @@
   font-weight: 500;
   margin-top: 0.5rem;
   text-align: center;
+}
+
+.summary-actions > .template-feedback-msg {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 480px) {
+  .summary-actions {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
 }
 
 .template-feedback-msg.success {
