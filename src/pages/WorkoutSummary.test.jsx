@@ -57,8 +57,8 @@ describe('WorkoutSummary', () => {
       type: 'full',
       id: 'workout-1',
       exercises: [
-        { id: 'farmer-carries', sets: [{ weight: '20', seconds: 90 }] },
-        { id: 'bench-press', sets: [{ weight: '80', reps: '8' }] },
+        { id: 'farmer-carry', sets: [{ weight: '20', seconds: 90 }] },
+        { id: 'bench-press-barbell', sets: [{ weight: '80', reps: '8' }] },
       ],
     });
 

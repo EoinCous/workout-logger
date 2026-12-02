@@ -95,13 +95,13 @@ describe('ExerciseDetail', () => {
   });
 
   it('keeps strength stats, chart labels, and history for rep exercises', () => {
-    mocks.exerciseId = 'bench-press';
+    mocks.exerciseId = 'bench-press-barbell';
     mocks.workouts = [
-      workout('bench-press', [{ weight: '80', reps: '8' }]),
+      workout('bench-press-barbell', [{ weight: '80', reps: '8' }]),
     ];
     mocks.personalBests = [{
-        exerciseId: 'bench-press',
-        name: 'Barbell Bench Press',
+        exerciseId: 'bench-press-barbell',
+        name: 'Bench Press - Barbell',
         weight: 80,
         reps: 8,
         date: '2026-10-30',
@@ -121,16 +121,16 @@ describe('ExerciseDetail', () => {
   });
 
   it('uses the saved personal best even when its workout is no longer in history', () => {
-    mocks.exerciseId = 'bench-press';
+    mocks.exerciseId = 'bench-press-barbell';
     mocks.personalBests = [{
-        exerciseId: 'bench-press',
-        name: 'Barbell Bench Press',
+        exerciseId: 'bench-press-barbell',
+        name: 'Bench Press - Barbell',
         weight: 85,
         reps: 5,
         date: '2026-10-20',
       }, {
-        exerciseId: 'bench-press',
-        name: 'Barbell Bench Press',
+        exerciseId: 'bench-press-barbell',
+        name: 'Bench Press - Barbell',
         weight: 95,
         reps: 3,
         date: '2026-10-30',

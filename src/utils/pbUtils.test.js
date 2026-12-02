@@ -4,8 +4,8 @@ import { getCurrentPBs, getLatestPersonalBests } from "./pbUtils";
 describe("getLatestPersonalBests", () => {
   it("keeps only the newest record for each exercise", () => {
     const newest = {
-      exerciseId: "bench-press",
-      name: "Barbell Bench Press",
+      exerciseId: "bench-press-barbell",
+      name: "Bench Press - Barbell",
       muscle: "chest",
       weight: 80,
       reps: 8,
@@ -15,7 +15,7 @@ describe("getLatestPersonalBests", () => {
     expect(getLatestPersonalBests([
       { ...newest, weight: 75, reps: 10, date: "2026-10-20" },
       newest,
-    ])).toEqual({ "bench-press": newest });
+    ])).toEqual({ "bench-press-barbell": newest });
   });
 });
 
@@ -29,7 +29,7 @@ describe("getCurrentPBs", () => {
       {
         date: "2026-10-28",
         exercises: [{
-          id: "bench-press",
+          id: "bench-press-barbell",
           sets: [
             { weight: "80", reps: "8" },
             { weight: "85", reps: "5" },
@@ -41,15 +41,15 @@ describe("getCurrentPBs", () => {
       {
         date: "2026-10-30",
         exercises: [{
-          id: "bench-press",
+          id: "bench-press-barbell",
           sets: [{ weight: "85", reps: "6" }],
         }],
       },
     ];
 
-    expect(getCurrentPBs(workouts)["bench-press"]).toEqual({
-      exerciseId: "bench-press",
-      name: "Barbell Bench Press",
+    expect(getCurrentPBs(workouts)["bench-press-barbell"]).toEqual({
+      exerciseId: "bench-press-barbell",
+      name: "Bench Press - Barbell",
       muscle: "chest",
       weight: 85,
       reps: 7,
@@ -61,15 +61,15 @@ describe("getCurrentPBs", () => {
     const workouts = [{
       date: "2026-10-31",
       exercises: [
-        { id: "bench-press", sets: [{ weight: "80", reps: "8" }] },
+        { id: "bench-press-barbell", sets: [{ weight: "80", reps: "8" }] },
         { id: "lat-pulldown", sets: [{ weight: "55.5", reps: "10" }] },
       ],
     }];
 
     expect(getCurrentPBs(workouts)).toEqual({
-      "bench-press": {
-        exerciseId: "bench-press",
-        name: "Barbell Bench Press",
+      "bench-press-barbell": {
+        exerciseId: "bench-press-barbell",
+        name: "Bench Press - Barbell",
         muscle: "chest",
         weight: 80,
         reps: 8,
@@ -122,14 +122,14 @@ describe("getCurrentPBs", () => {
       {
         date: "2026-10-28",
         exercises: [{
-          id: "farmer-carries",
+          id: "farmer-carry",
           sets: [{ weight: "15", seconds: 30 }],
         }],
       },
       {
         date: "2026-10-30",
         exercises: [{
-          id: "farmer-carries",
+          id: "farmer-carry",
           sets: [
             { weight: "20", seconds: 30 },
             { weight: "18", seconds: 30 },
@@ -139,9 +139,9 @@ describe("getCurrentPBs", () => {
       },
     ]);
 
-    expect(result["farmer-carries"]).toEqual({
-      exerciseId: "farmer-carries",
-      name: "Farmer Carries",
+    expect(result["farmer-carry"]).toEqual({
+      exerciseId: "farmer-carry",
+      name: "Farmer Carry",
       muscle: "forearms",
       trackingType: "time",
       seconds: 30,

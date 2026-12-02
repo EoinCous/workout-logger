@@ -40,8 +40,8 @@ vi.mock("../utils/authErrorHandler", () => ({
 }));
 
 const benchPress = {
-  id: "bench-press",
-  name: "Barbell Bench Press",
+  id: "bench-press-barbell",
+  name: "Bench Press - Barbell",
   sets: [],
   newReps: "",
   newWeight: "",
@@ -199,7 +199,7 @@ describe("useWorkoutLog", () => {
   it("sorts available exercises and excludes exercises already in the log", () => {
     const { result } = renderHook(() => useWorkoutLog());
 
-    expect(result.current.availableExercises.some((exercise) => exercise.id === "bench-press")).toBe(false);
+    expect(result.current.availableExercises.some((exercise) => exercise.id === "bench-press-barbell")).toBe(false);
     expect(result.current.availableExercises.map((exercise) => exercise.name)).toEqual(
       [...result.current.availableExercises]
         .map((exercise) => exercise.name)
@@ -212,20 +212,20 @@ describe("useWorkoutLog", () => {
 
     for (const reps of ["", "abc", "-1"]) {
       act(() => {
-        result.current.handleInputChange("bench-press", "newReps", reps);
+        result.current.handleInputChange("bench-press-barbell", "newReps", reps);
       });
       act(() => {
-        result.current.addSet("bench-press");
+        result.current.addSet("bench-press-barbell");
       });
       expect(result.current.currentLog.exercises[0].sets).toEqual([]);
     }
 
     act(() => {
-      result.current.handleInputChange("bench-press", "newReps", "8");
-      result.current.handleInputChange("bench-press", "newWeight", "invalid");
+      result.current.handleInputChange("bench-press-barbell", "newReps", "8");
+      result.current.handleInputChange("bench-press-barbell", "newWeight", "invalid");
     });
     act(() => {
-      result.current.addSet("bench-press");
+      result.current.addSet("bench-press-barbell");
     });
 
     expect(result.current.currentLog.exercises[0]).toMatchObject({
@@ -247,7 +247,7 @@ describe("useWorkoutLog", () => {
     const { result } = renderHook(() => useWorkoutLog());
 
     act(() => {
-      result.current.copyLastSet("bench-press");
+      result.current.copyLastSet("bench-press-barbell");
     });
     expect(result.current.currentLog.exercises[0].sets).toMatchObject([
       { reps: "8", weight: "80" },
@@ -257,7 +257,7 @@ describe("useWorkoutLog", () => {
     expect(result.current.currentLog.exercises[0].sets[2].loggedAt).toBeTruthy();
 
     act(() => {
-      result.current.removeSet("bench-press", 1);
+      result.current.removeSet("bench-press-barbell", 1);
     });
     expect(result.current.currentLog.exercises[0].sets).toMatchObject([
       { reps: "8", weight: "80" },
@@ -294,7 +294,7 @@ describe("useWorkoutLog", () => {
     });
 
     expect(result.current.currentLog.exercises.map((exercise) => exercise.id)).toEqual([
-      "bench-press",
+      "bench-press-barbell",
       "lat-pulldown",
     ]);
     expect(result.current.currentLog.exercises[1].sets).toEqual([]);
@@ -328,7 +328,7 @@ describe("useWorkoutLog", () => {
     const previousWorkout = {
       date: "2026-10-30",
       exercises: [{
-        id: "bench-press",
+        id: "bench-press-barbell",
         sets: [{ reps: "8", weight: "80" }],
       }],
     };
@@ -362,8 +362,8 @@ describe("useWorkoutLog", () => {
     const submittedWorkout = insertWorkout.mock.calls[0][1];
     expect(submittedWorkout.exercises).toHaveLength(1);
     expect(submittedWorkout.notes).toBe("New best");
-    expect(submittedWorkout.personalBests["bench-press"]).toMatchObject({
-      exerciseId: "bench-press",
+    expect(submittedWorkout.personalBests["bench-press-barbell"]).toMatchObject({
+      exerciseId: "bench-press-barbell",
       weight: 82,
       reps: 8,
     });
@@ -435,8 +435,8 @@ describe("useWorkoutLog", () => {
     }];
     initialWorkoutState.currentLog = {
       exercises: [{
-        id: "farmer-carries",
-        name: "Farmer Carries",
+        id: "farmer-carry",
+        name: "Farmer Carry",
         trackingType: "time",
         sets: [{ weight: "20", seconds: 30 }],
       }],
@@ -449,8 +449,8 @@ describe("useWorkoutLog", () => {
       await result.current.completeWorkout();
     });
 
-    expect(insertWorkout.mock.calls[0][1].personalBests["farmer-carries"]).toMatchObject({
-      exerciseId: "farmer-carries",
+    expect(insertWorkout.mock.calls[0][1].personalBests["farmer-carry"]).toMatchObject({
+      exerciseId: "farmer-carry",
       trackingType: "time",
       seconds: 30,
       weight: 20,
@@ -459,8 +459,8 @@ describe("useWorkoutLog", () => {
 
   it("does not record a completed set below the saved table personal best", async () => {
     initialWorkoutState.personalBests = [{
-        exerciseId: "bench-press",
-        name: "Barbell Bench Press",
+        exerciseId: "bench-press-barbell",
+        name: "Bench Press - Barbell",
         muscle: "chest",
         weight: 85,
         reps: 5,
