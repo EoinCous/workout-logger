@@ -12,6 +12,7 @@ import { useAuthentication } from "../context/AuthenticationContext";
 import { handleSupabaseAuthError } from "../utils/authErrorHandler";
 import { hydrateExercises } from "../utils/exerciseUtils";
 import SearchInput from "../components/SearchInput";
+import MultiSelectFilter from "../components/MultiSelectFilter";
 import "../css/WorkoutPlanner.css";
 import {
   ALL_MUSCLE_CATEGORY,
@@ -19,6 +20,8 @@ import {
   getWorkoutMuscleCategory,
   MUSCLE_CATEGORIES,
 } from "../constants/muscleGroups";
+
+const ALL_EQUIPMENT = "__all_equipment__";
 
 const WorkoutPlanner = () => {
   const { setStatus, currentPlan, setCurrentPlan } = useWorkout();
@@ -30,8 +33,9 @@ const WorkoutPlanner = () => {
   const [workoutSaved, setWorkoutSaved] = useState(false);
   const [search, setSearch] = useState("");
   const [showAddSection, setShowAddSection] = useState(selectedExercises.length === 0);
-  const [category, setCategory] = useState(ALL_MUSCLE_CATEGORY);
-  const [muscle, setMuscle] = useState(ALL_MUSCLE_CATEGORY);
+  const [categories, setCategories] = useState([ALL_MUSCLE_CATEGORY]);
+  const [muscles, setMuscles] = useState([ALL_MUSCLE_CATEGORY]);
+  const [equipment, setEquipment] = useState([ALL_EQUIPMENT]);
   const [isGeneratingWorkout, setIsGeneratingWorkout] = useState(false);
   const isHydrating = useRef(true);
   const lastHydratedWorkoutType = useRef(null);
@@ -45,8 +49,8 @@ const WorkoutPlanner = () => {
     const planType = currentPlan.type ?? "push";
     setWorkoutType(planType);
     if (lastHydratedWorkoutType.current !== planType) {
-      setCategory(getWorkoutMuscleCategory(planType));
-      setMuscle(ALL_MUSCLE_CATEGORY);
+      setCategories([getWorkoutMuscleCategory(planType)]);
+      setMuscles([ALL_MUSCLE_CATEGORY]);
       lastHydratedWorkoutType.current = planType;
     }
     const hydratedExercises = hydrateExercises(currentPlan.exercises) ?? [];
@@ -60,22 +64,47 @@ const WorkoutPlanner = () => {
   }, [workoutType, selectedExercises]);
 
   const availableMuscles = useMemo(() => {
-    if (category === ALL_MUSCLE_CATEGORY) return ALL_MUSCLES;
-    return MUSCLE_CATEGORIES[category] || [];
-  }, [category]);
+    if (categories.includes(ALL_MUSCLE_CATEGORY)) return ALL_MUSCLES;
+    const categoryMuscles = new Set(
+      categories.flatMap((category) => MUSCLE_CATEGORIES[category] || [])
+    );
+    return ALL_MUSCLES.filter((availableMuscle) => categoryMuscles.has(availableMuscle));
+  }, [categories]);
 
-  const muscleOptions = [ALL_MUSCLE_CATEGORY, ...availableMuscles];
+  const categoryOptions = [
+    { value: ALL_MUSCLE_CATEGORY, label: "All" },
+    ...Object.keys(MUSCLE_CATEGORIES).map((category) => ({ value: category, label: category })),
+  ];
+  const muscleOptions = [
+    { value: ALL_MUSCLE_CATEGORY, label: "All" },
+    ...availableMuscles.map((muscle) => ({
+      value: muscle,
+      label: muscle.charAt(0).toUpperCase() + muscle.slice(1),
+    })),
+  ];
 
   const handleWorkoutTypeChange = (type) => {
     setWorkoutType(type);
-    setCategory(getWorkoutMuscleCategory(type));
-    setMuscle(ALL_MUSCLE_CATEGORY);
+    setCategories([getWorkoutMuscleCategory(type)]);
+    setMuscles([ALL_MUSCLE_CATEGORY]);
   };
 
   const sortedExercises = useMemo(
     () => [...exercises].sort((a, b) => a.name.localeCompare(b.name)),
     []
   );
+
+  const equipmentOptions = useMemo(
+    () => [...new Set(sortedExercises
+      .map((exercise) => exercise.equipment)
+      .filter((value) => typeof value === "string" && value.trim() !== ""))]
+      .sort((a, b) => a.localeCompare(b)),
+    [sortedExercises]
+  );
+  const equipmentFilterOptions = [
+    { value: ALL_EQUIPMENT, label: "All" },
+    ...equipmentOptions.map((option) => ({ value: option, label: option })),
+  ];
 
   const handleGeneratedExercises = (generatedExercises) => {
     setSelectedExercises((currentExercises) => {
@@ -100,20 +129,33 @@ const WorkoutPlanner = () => {
     }
   };
 
-  const filteredExercises = useMemo(() =>
-    sortedExercises.filter(ex => {
-      // If a category is selected (Push/Pull/etc), check if exercise muscle is in that list
-      if (category !== ALL_MUSCLE_CATEGORY) {
-        const categoryMuscles = MUSCLE_CATEGORIES[category] || [];
-        if (!categoryMuscles.includes(ex.muscle)) return false;
-      }
-      
-      if (muscle !== ALL_MUSCLE_CATEGORY && ex.muscle !== muscle) return false;
-      if (!ex.name.toLowerCase().includes(search.toLowerCase())) return false;
-      
-      return true;
-    }),
-  [sortedExercises, category, muscle, search]);
+  const selectedCategoryMuscles = useMemo(
+    () => new Set(categories.flatMap((category) => MUSCLE_CATEGORIES[category] || [])),
+    [categories]
+  );
+
+  const filteredExercises = useMemo(
+    () =>
+      sortedExercises.filter((exercise) => {
+        if (
+          !categories.includes(ALL_MUSCLE_CATEGORY) &&
+          !selectedCategoryMuscles.has(exercise.muscle)
+        ) {
+          return false;
+        }
+
+        if (!muscles.includes(ALL_MUSCLE_CATEGORY) && !muscles.includes(exercise.muscle)) {
+          return false;
+        }
+        if (!equipment.includes(ALL_EQUIPMENT) && !equipment.includes(exercise.equipment)) {
+          return false;
+        }
+        if (!exercise.name.toLowerCase().includes(search.toLowerCase())) return false;
+
+        return true;
+      }),
+    [sortedExercises, categories, selectedCategoryMuscles, muscles, equipment, search]
+  );
 
   const handleAdd = (exercise) => {
     if (!selectedExercises.find((e) => e.id === exercise.id)) {
@@ -211,28 +253,30 @@ const WorkoutPlanner = () => {
             <SearchInput value={search} onChange={setSearch} />
 
             <div className="filters-row">
-              <select
-                value={category} 
-                onChange={(e) => {
-                  setCategory(e.target.value);
-                  setMuscle(ALL_MUSCLE_CATEGORY);
+              <MultiSelectFilter
+                label="Categories"
+                options={categoryOptions}
+                selectedValues={categories}
+                allValue={ALL_MUSCLE_CATEGORY}
+                onChange={(values) => {
+                  setCategories(values);
+                  setMuscles([ALL_MUSCLE_CATEGORY]);
                 }}
-              >
-                <option value={ALL_MUSCLE_CATEGORY}>All Categories</option>
-                {Object.keys(MUSCLE_CATEGORIES).map(category => (
-                  <option key={category} value={category}>
-                    {category}
-                  </option>
-                ))}
-              </select>
-
-              <select value={muscle} onChange={(e) => setMuscle(e.target.value)}>
-                {muscleOptions.map(m => (
-                  <option key={m} value={m}>
-                    {m.charAt(0).toUpperCase() + m.slice(1)}
-                  </option>
-                ))}
-              </select>
+              />
+              <MultiSelectFilter
+                label="Muscles"
+                options={muscleOptions}
+                selectedValues={muscles}
+                allValue={ALL_MUSCLE_CATEGORY}
+                onChange={setMuscles}
+              />
+              <MultiSelectFilter
+                label="Equipment"
+                options={equipmentFilterOptions}
+                selectedValues={equipment}
+                allValue={ALL_EQUIPMENT}
+                onChange={setEquipment}
+              />
             </div>
 
             <div className="exercise-list">

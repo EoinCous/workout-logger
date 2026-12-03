@@ -357,7 +357,7 @@
     "muscle": "lats",
     "secondaryMuscles": ["biceps", "forearms", "back"],
     "trackingType": "reps",
-    "equipment": "Bodyweight",
+    "equipment": "Pull-Up Bar",
     "description": "A bodyweight pulling exercise emphasizing the lats and biceps.",
     "tips": [
       "Use an underhand grip.",
@@ -385,7 +385,7 @@
     "muscle": "core",
     "secondaryMuscles": ["forearms"],
     "trackingType": "reps",
-    "equipment": "Bodyweight",
+    "equipment": "Pull-Up Bar",
     "description": "Targets the lower abdominals and hip flexors.",
     "tips": [
       "Hang from a pull-up bar with straight arms.",
@@ -483,7 +483,7 @@
     "muscle": "lats",
     "secondaryMuscles": ["biceps", "back", "forearms"],
     "trackingType": "reps",
-    "equipment": "Bodyweight",
+    "equipment": "Pull-Up Bar",
     "description": "A compound pulling movement targeting the back and arms.",
     "tips": [
       "Use a shoulder-width overhand grip.",
@@ -855,7 +855,7 @@
     "muscle": "forearms",
     "secondaryMuscles": ["lats", "shoulders", "core"],
     "trackingType": "time",
-    "equipment": "Bodyweight",
+    "equipment": "Pull-Up Bar",
     "description": "A grip-endurance exercise performed by hanging from a bar with straight arms.",
     "tips": [
       "Grip the bar securely with your hands about shoulder-width apart.",
