@@ -119,11 +119,6 @@ const Home = () => {
           <span className="tool-name">1 Rep Max</span>
         </div>
 
-        <div className="home-section tool-card" onClick={() => navigate('/exercises')}>
-          <span className="tool-icon">📚</span>
-          <span className="tool-name">Library</span>
-        </div>
-
         <div className="home-section tool-card" onClick={() => navigate('/weight-tracker')}>
           <span className="tool-icon">⚖️</span>
           <span className="tool-name">Weight Tracker</span>
