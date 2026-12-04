@@ -332,66 +332,72 @@ const WorkoutSummary = () => {
 
   return (
     <>
-      <BackButton previousPage={'/history'} />
       <div className="summary-page fade-in">
         <div className="summary-container">
-        <header className="summary-header">
-          <div className="header-top">
-            <span className="workout-date">{formattedDate}</span>
-            {!isEditing && (
-              <div className="workout-actions-menu" ref={actionMenuRef}>
-                <button
-                  type="button"
-                  className="workout-actions-trigger"
-                  aria-label="Workout actions"
-                  aria-haspopup="menu"
-                  aria-expanded={isActionMenuOpen}
-                  onClick={() => setIsActionMenuOpen((isOpen) => !isOpen)}
-                >
-                  ...
-                </button>
-                {isActionMenuOpen && (
-                  <div className="workout-actions-dropdown" role="menu">
+          <div className="summary-sticky-header">
+            <BackButton previousPage={'/history'} />
+            <header className="summary-header">
+              <div className="header-top">
+                <span className="workout-date">{formattedDate}</span>
+                {!isEditing && (
+                  <div className="workout-actions-menu" ref={actionMenuRef}>
                     <button
                       type="button"
-                      role="menuitem"
-                      onClick={() => {
-                        setIsActionMenuOpen(false);
-                        handleCopyWorkout();
-                      }}
-                      disabled={isCopyingWorkout}
+                      className="workout-actions-trigger"
+                      aria-label="Workout actions"
+                      aria-haspopup="menu"
+                      aria-expanded={isActionMenuOpen}
+                      onClick={() => setIsActionMenuOpen((isOpen) => !isOpen)}
                     >
-                      Copy Workout Results
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="5" cy="12" r="1.8" />
+                        <circle cx="12" cy="12" r="1.8" />
+                        <circle cx="19" cy="12" r="1.8" />
+                      </svg>
                     </button>
-                    <button
-                      type="button"
-                      role="menuitem"
-                      onClick={() => {
-                        setIsActionMenuOpen(false);
-                        setTemplateFeedback({ type: '', message: '' });
-                        setShowTemplateInput(true);
-                      }}
-                      disabled={templateFeedback.type === 'success'}
-                    >
-                      Save Workout as Template
-                    </button>
-                    <button
-                      type="button"
-                      role="menuitem"
-                      onClick={() => {
-                        setIsActionMenuOpen(false);
-                        startEditing();
-                      }}
-                    >
-                      Edit Workout
-                    </button>
+                    {isActionMenuOpen && (
+                      <div className="workout-actions-dropdown" role="menu">
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => {
+                            setIsActionMenuOpen(false);
+                            handleCopyWorkout();
+                          }}
+                          disabled={isCopyingWorkout}
+                        >
+                          Copy Workout Results
+                        </button>
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => {
+                            setIsActionMenuOpen(false);
+                            setTemplateFeedback({ type: '', message: '' });
+                            setShowTemplateInput(true);
+                          }}
+                          disabled={templateFeedback.type === 'success'}
+                        >
+                          Save Workout as Template
+                        </button>
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => {
+                            setIsActionMenuOpen(false);
+                            startEditing();
+                          }}
+                        >
+                          Edit Workout
+                        </button>
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
-            )}
+              <h2 className="workout-title">{workout.type.charAt(0).toUpperCase() + workout.type.slice(1)} Workout</h2>
+            </header>
           </div>
-          <h2 className="workout-title">{workout.type.charAt(0).toUpperCase() + workout.type.slice(1)} Workout</h2>
-        </header>
 
         {isEditing && draft ? (
           <section className="workout-edit-panel">
