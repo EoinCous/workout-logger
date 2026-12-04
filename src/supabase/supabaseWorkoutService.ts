@@ -1,6 +1,7 @@
 import type { Database } from './supabaseClient';
 import { supabase } from './supabaseClient';
 import type { PersonalBest, PersonalBestRecord } from '../utils/pbUtils';
+import { getCurrentPBs } from '../utils/pbUtils';
 
 type WorkoutSet = {
   reps?: string | number;
@@ -21,6 +22,10 @@ type WorkoutInput = {
   personalBests?: PersonalBestRecord;
   completedAt?: string | null;
   notes?: string | null;
+};
+
+type WorkoutUpdateInput = Omit<WorkoutInput, 'date' | 'type'> & {
+  id: string;
 };
 
 type CurrentPlanInput = {
@@ -180,6 +185,91 @@ export const deleteWorkout = async (userId: string, id: string): Promise<void> =
     .eq('id', id);
 
   if (error) throw error;
+};
+
+export const updateWorkout = async (userId: string, workout: WorkoutUpdateInput) => {
+  const cleanedExercises = formatExercises(workout.exercises);
+
+  const { data, error } = await supabase
+    .from('workouts')
+    .update({
+      exercises: cleanedExercises,
+      completed_at: workout.completedAt,
+      notes: workout.notes,
+    })
+    .eq('user_id', userId)
+    .eq('id', workout.id)
+    .select()
+    .maybeSingle();
+
+  if (error) throw error;
+  if (!data) {
+    throw Object.assign(
+      new Error(
+        'No workout was updated. Check that it still exists and that your Supabase workouts UPDATE policy allows this account to update its own rows.',
+      ),
+      { code: 'WORKOUT_NOT_UPDATED' },
+    );
+  }
+
+  const workouts = await fetchWorkouts(userId);
+  const latestByExercise: Record<string, PersonalBest> = {};
+  const recomputedRecords: PersonalBest[] = [];
+
+  for (const savedWorkout of [...workouts].reverse()) {
+    const candidates = getCurrentPBs([savedWorkout]);
+    for (const [exerciseId, candidate] of Object.entries(candidates)) {
+      const previous = latestByExercise[exerciseId];
+      const isNewTimedPb = candidate.trackingType === 'time' && (
+        !previous ||
+        (candidate.seconds ?? 0) > (previous.seconds ?? 0) ||
+        (candidate.seconds === previous.seconds &&
+          (candidate.weight ?? 0) > (previous.weight ?? 0))
+      );
+      const isNewRepPb = candidate.trackingType !== 'time' && (
+        !previous ||
+        (candidate.weight ?? 0) > (previous.weight ?? 0) ||
+        (candidate.weight === previous.weight &&
+          (candidate.reps ?? 0) > (previous.reps ?? 0))
+      );
+
+      if (isNewTimedPb || isNewRepPb) {
+        const record = {
+          ...candidate,
+          achievedInWorkoutId: savedWorkout.id,
+        };
+        latestByExercise[exerciseId] = record;
+        recomputedRecords.push(record);
+      }
+    }
+  }
+
+  const { error: deleteError } = await supabase
+    .from('personal_bests')
+    .delete()
+    .eq('user_id', userId);
+  if (deleteError) throw deleteError;
+
+  if (recomputedRecords.length > 0) {
+    const { error: insertError } = await supabase
+      .from('personal_bests')
+      .insert(recomputedRecords.map((record) =>
+        toPersonalBestRow(userId, record.achievedInWorkoutId ?? null, record),
+      ));
+    if (insertError) throw insertError;
+  }
+
+  return {
+    workout: {
+      id: data.id,
+      date: data.date,
+      type: data.type,
+      exercises: data.exercises,
+      completedAt: data.completed_at,
+      notes: data.notes,
+    },
+    personalBests: await fetchPersonalBests(userId),
+  };
 };
 
 export const fetchCurrentPlan = async (userId: string) => {

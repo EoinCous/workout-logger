@@ -2,10 +2,11 @@ import { useLocation } from 'react-router-dom';
 import '../css/WorkoutSummary.css';
 import BackButton from '../components/BackButton';
 import { hydrateExercises } from '../utils/exerciseUtils';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useAuthentication } from '../context/AuthenticationContext';
-import { fetchTemplates, insertTemplate } from '../supabase/supabaseWorkoutService';
+import { fetchTemplates, insertTemplate, updateWorkout } from '../supabase/supabaseWorkoutService';
 import { useWorkout } from '../context/WorkoutContext';
+import exercisesData from '../data/exercises.json';
 
 const formatDuration = (seconds) =>
   `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
@@ -28,10 +29,15 @@ const formatWorkoutForClipboard = (workout, exercises) => {
 
 const WorkoutSummary = () => {
   const location = useLocation();
-  const workout = location.state?.workout;
+  const [workout, setWorkout] = useState(location.state?.workout);
   
   const { user } = useAuthentication(); 
-  const { personalBests, setTemplates } = useWorkout();
+  const { personalBests, setPersonalBests, setTemplates, setWorkouts } = useWorkout();
+  const [isEditing, setIsEditing] = useState(false);
+  const [draft, setDraft] = useState(null);
+  const [isSavingEdit, setIsSavingEdit] = useState(false);
+  const [editFeedback, setEditFeedback] = useState({ type: '', message: '' });
+  const [exerciseToAdd, setExerciseToAdd] = useState('');
 
   const [showTemplateInput, setShowTemplateInput] = useState(false);
   const [templateName, setTemplateName] = useState("");
@@ -39,9 +45,189 @@ const WorkoutSummary = () => {
   const [templateFeedback, setTemplateFeedback] = useState({ type: '', message: '' });
   const [isCopyingWorkout, setIsCopyingWorkout] = useState(false);
   const [copyFeedback, setCopyFeedback] = useState({ type: '', message: '' });
+  const [isActionMenuOpen, setIsActionMenuOpen] = useState(false);
+  const actionMenuRef = useRef(null);
   const hydratedExercises = useMemo(() => {
     return workout ? hydrateExercises(workout.exercises) : [];
   }, [workout]);
+
+  useEffect(() => {
+    if (!isActionMenuOpen) return undefined;
+
+    const closeOnOutsideClick = (event) => {
+      if (!actionMenuRef.current?.contains(event.target)) {
+        setIsActionMenuOpen(false);
+      }
+    };
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setIsActionMenuOpen(false);
+    };
+
+    document.addEventListener('mousedown', closeOnOutsideClick);
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('mousedown', closeOnOutsideClick);
+      document.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [isActionMenuOpen]);
+
+  const startEditing = () => {
+    setDraft({
+      notes: workout.notes || '',
+      exercises: workout.exercises.map((exercise) => {
+        const definition = exercisesData.find((item) => item.id === exercise.id);
+        return {
+          ...definition,
+          id: exercise.id,
+          sets: (exercise.sets || []).map((set) => ({
+            weight: set.weight ?? '',
+            reps: set.reps ?? '',
+            seconds: set.seconds ?? 0,
+          })),
+        };
+      }),
+    });
+    setEditFeedback({ type: '', message: '' });
+    setIsEditing(true);
+  };
+
+  const cancelEditing = () => {
+    setIsEditing(false);
+    setDraft(null);
+    setExerciseToAdd('');
+    setEditFeedback({ type: '', message: '' });
+  };
+
+  const updateDraftSet = (exerciseIndex, setIndex, field, value) => {
+    setDraft((current) => ({
+      ...current,
+      exercises: current.exercises.map((exercise, index) =>
+        index === exerciseIndex
+          ? {
+              ...exercise,
+              sets: exercise.sets.map((set, currentSetIndex) =>
+                currentSetIndex === setIndex ? { ...set, [field]: value } : set
+              ),
+            }
+          : exercise
+      ),
+    }));
+  };
+
+  const removeDraftSet = (exerciseIndex, setIndex) => {
+    setDraft((current) => ({
+      ...current,
+      exercises: current.exercises.map((exercise, index) =>
+        index === exerciseIndex
+          ? { ...exercise, sets: exercise.sets.filter((_, currentSetIndex) => currentSetIndex !== setIndex) }
+          : exercise
+      ),
+    }));
+  };
+
+  const addDraftSet = (exerciseIndex) => {
+    setDraft((current) => ({
+      ...current,
+      exercises: current.exercises.map((exercise, index) =>
+        index === exerciseIndex
+          ? {
+              ...exercise,
+              sets: [
+                ...exercise.sets,
+                exercise.trackingType === 'time'
+                  ? { weight: '', seconds: 0 }
+                  : { weight: '', reps: '' },
+              ],
+            }
+          : exercise
+      ),
+    }));
+  };
+
+  const removeDraftExercise = (exerciseIndex) => {
+    setDraft((current) => ({
+      ...current,
+      exercises: current.exercises.filter((_, index) => index !== exerciseIndex),
+    }));
+  };
+
+  const addDraftExercise = () => {
+    if (!exerciseToAdd) return;
+    const definition = exercisesData.find((exercise) => exercise.id === exerciseToAdd);
+    if (!definition || draft.exercises.some((exercise) => exercise.id === exerciseToAdd)) return;
+
+    setDraft((current) => ({
+      ...current,
+      exercises: [
+        ...current.exercises,
+        {
+          ...definition,
+          sets: definition.trackingType === 'time'
+            ? [{ weight: '', seconds: 0 }]
+            : [{ weight: '', reps: '' }],
+        },
+      ],
+    }));
+    setExerciseToAdd('');
+  };
+
+  const saveWorkoutEdit = async () => {
+    if (!draft || !workout?.id) {
+      setEditFeedback({ type: 'error', message: 'This workout cannot be edited.' });
+      return;
+    }
+
+    setIsSavingEdit(true);
+    setEditFeedback({ type: '', message: '' });
+
+    try {
+      const updatedWorkout = {
+        id: workout.id,
+        completedAt: workout.completedAt,
+        notes: draft.notes,
+        exercises: draft.exercises
+          .map((exercise) => ({
+            id: exercise.id,
+            sets: exercise.sets
+              .filter((set) => {
+                if (exercise.trackingType === 'time') return Number(set.seconds) > 0;
+                return set.reps !== '' && Number(set.reps) >= 0;
+              })
+              .map((set) => exercise.trackingType === 'time'
+                ? {
+                    weight: set.weight === '' ? 0 : Number(set.weight),
+                    seconds: Number(set.seconds),
+                  }
+                : {
+                    weight: set.weight === '' ? 0 : Number(set.weight),
+                    reps: Number(set.reps),
+                  }),
+          }))
+          .filter((exercise) => exercise.sets.length > 0),
+      };
+
+      const result = await updateWorkout(user.id, updatedWorkout);
+      setWorkout(result.workout);
+      setWorkouts((current) =>
+        current.map((item) => item.id === result.workout.id ? result.workout : item)
+      );
+      setPersonalBests(result.personalBests);
+      setIsEditing(false);
+      setDraft(null);
+      setExerciseToAdd('');
+      setEditFeedback({ type: 'success', message: 'Workout updated.' });
+    } catch (error) {
+      console.error('Failed to update workout:', error);
+      setEditFeedback({
+        type: 'error',
+        message: error?.code === 'WORKOUT_NOT_UPDATED'
+          ? error.message
+          : 'Unable to update workout. Please try again.',
+      });
+    } finally {
+      setIsSavingEdit(false);
+    }
+  };
 
   const handleCopyWorkout = async () => {
     setIsCopyingWorkout(true);
@@ -152,10 +338,191 @@ const WorkoutSummary = () => {
         <header className="summary-header">
           <div className="header-top">
             <span className="workout-date">{formattedDate}</span>
+            {!isEditing && (
+              <div className="workout-actions-menu" ref={actionMenuRef}>
+                <button
+                  type="button"
+                  className="workout-actions-trigger"
+                  aria-label="Workout actions"
+                  aria-haspopup="menu"
+                  aria-expanded={isActionMenuOpen}
+                  onClick={() => setIsActionMenuOpen((isOpen) => !isOpen)}
+                >
+                  ...
+                </button>
+                {isActionMenuOpen && (
+                  <div className="workout-actions-dropdown" role="menu">
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setIsActionMenuOpen(false);
+                        handleCopyWorkout();
+                      }}
+                      disabled={isCopyingWorkout}
+                    >
+                      Copy Workout Results
+                    </button>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setIsActionMenuOpen(false);
+                        setTemplateFeedback({ type: '', message: '' });
+                        setShowTemplateInput(true);
+                      }}
+                      disabled={templateFeedback.type === 'success'}
+                    >
+                      Save Workout as Template
+                    </button>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setIsActionMenuOpen(false);
+                        startEditing();
+                      }}
+                    >
+                      Edit Workout
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
           <h2 className="workout-title">{workout.type.charAt(0).toUpperCase() + workout.type.slice(1)} Workout</h2>
         </header>
 
+        {isEditing && draft ? (
+          <section className="workout-edit-panel">
+            <div className="edit-exercise-list">
+              {draft.exercises.map((exercise, exerciseIndex) => (
+                <article className="edit-exercise-card" key={exercise.id}>
+                  <div className="edit-exercise-header">
+                    <h3>{exercise.name || exercise.id}</h3>
+                    <button
+                      type="button"
+                      className="remove-exercise-btn"
+                      onClick={() => removeDraftExercise(exerciseIndex)}
+                    >
+                      Remove
+                    </button>
+                  </div>
+
+                  {exercise.sets.map((set, setIndex) => (
+                    <div className="edit-set-row" key={`${exercise.id}-${setIndex}`}>
+                      <span className="edit-set-number">Set {setIndex + 1}</span>
+                      <label>
+                        kg
+                        <input
+                          type="number"
+                          min="0"
+                          step="any"
+                          value={set.weight}
+                          onChange={(event) =>
+                            updateDraftSet(exerciseIndex, setIndex, 'weight', event.target.value)
+                          }
+                        />
+                      </label>
+                      {exercise.trackingType === 'time' ? (
+                        <label>
+                          Seconds
+                          <input
+                            type="number"
+                            min="0"
+                            step="1"
+                            value={set.seconds}
+                            onChange={(event) =>
+                              updateDraftSet(exerciseIndex, setIndex, 'seconds', event.target.value)
+                            }
+                          />
+                        </label>
+                      ) : (
+                        <label>
+                          Reps
+                          <input
+                            type="number"
+                            min="0"
+                            step="1"
+                            value={set.reps}
+                            onChange={(event) =>
+                              updateDraftSet(exerciseIndex, setIndex, 'reps', event.target.value)
+                            }
+                          />
+                        </label>
+                      )}
+                      <button
+                        type="button"
+                        className="remove-set-btn"
+                        onClick={() => removeDraftSet(exerciseIndex, setIndex)}
+                        aria-label={`Remove set ${setIndex + 1} from ${exercise.name || exercise.id}`}
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  ))}
+
+                  <button
+                    type="button"
+                    className="add-set-btn"
+                    onClick={() => addDraftSet(exerciseIndex)}
+                  >
+                    + Add Set
+                  </button>
+                </article>
+              ))}
+            </div>
+
+            <div className="edit-add-exercise">
+              <label>
+                Add exercise
+                <select
+                  value={exerciseToAdd}
+                  onChange={(event) => setExerciseToAdd(event.target.value)}
+                >
+                  <option value="">Select exercise...</option>
+                  {[...exercisesData]
+                    .sort((first, second) => first.name.localeCompare(second.name))
+                    .map((exercise) => (
+                      <option key={exercise.id} value={exercise.id}>{exercise.name}</option>
+                    ))}
+                </select>
+              </label>
+              <button type="button" onClick={addDraftExercise} disabled={!exerciseToAdd}>
+                Add
+              </button>
+            </div>
+
+            <label className="edit-notes">
+              Notes
+              <textarea
+                value={draft.notes}
+                maxLength={500}
+                onChange={(event) => setDraft((current) => ({ ...current, notes: event.target.value }))}
+              />
+            </label>
+
+            {editFeedback.message && (
+              <p className={`template-feedback-msg ${editFeedback.type}`} role="status">
+                {editFeedback.message}
+              </p>
+            )}
+            <div className="edit-workout-actions">
+              <button type="button" onClick={cancelEditing} disabled={isSavingEdit}>
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="save-edit-btn"
+                onClick={saveWorkoutEdit}
+                disabled={isSavingEdit}
+              >
+                {isSavingEdit ? 'Saving...' : 'Save Changes'}
+              </button>
+            </div>
+          </section>
+        ) : (
+        <>
         {/* Stats Grid */}
         <div className="stats-grid">
           <div className="stat-card">
@@ -231,27 +598,10 @@ const WorkoutSummary = () => {
         )}
 
         <div className="summary-actions">
-          <div className="copy-workout-section">
-            <button
-              className="copy-workout-btn"
-              onClick={handleCopyWorkout}
-              disabled={isCopyingWorkout}
-            >
-              {isCopyingWorkout ? 'Copying...' : 'Copy Workout Results'}
-            </button>
-            {copyFeedback.message && (
-              <p className={`template-feedback-msg ${copyFeedback.type}`} role="status">
-                {copyFeedback.message}
-              </p>
-            )}
-          </div>
-          {!showTemplateInput && templateFeedback.type !== 'success' && (
-            <button 
-              className="save-template-trigger-btn"
-              onClick={() => setShowTemplateInput(true)}
-            >
-              Save Workout as Template
-            </button>
+          {copyFeedback.message && (
+            <p className={`template-feedback-msg ${copyFeedback.type}`} role="status">
+              {copyFeedback.message}
+            </p>
           )}
 
           {showTemplateInput && (
@@ -289,6 +639,8 @@ const WorkoutSummary = () => {
             </p>
           )}
         </div>
+        </>
+        )}
 
         </div>
       </div>

@@ -862,5 +862,20 @@
       "Keep your arms straight and shoulders engaged rather than fully shrugging into the joints.",
       "Breathe steadily and stop if you feel pain in your shoulders or hands."
     ]
+  },
+  {
+    "id": "incline-bicep-curl-dumbbell",
+    "name": "Incline Bicep Curl - Dumbbell",
+    "muscle": "biceps",
+    "secondaryMuscles": ["forearms"],
+    "trackingType": "reps",
+    "equipment": "Dumbbell",
+    "description": "A seated dumbbell curl performed on an inclined bench. Setting the bench to an incline places the long head of the bicep into a deep stretch position at the bottom of the movement.",
+    "tips": [
+      "Set an adjustable bench to a 45 to 60-degree incline.",
+      "Keep your shoulders and upper back pinned flat against the bench pad throughout the entire set.",
+      "Allow your arms to hang fully vertically at the bottom to maximize the stretch on the long head before curling up.",
+      "Avoid bringing your elbows forward as you curl to keep the tension strictly on the biceps rather than the anterior deltoids."
+    ]
   }
 ]

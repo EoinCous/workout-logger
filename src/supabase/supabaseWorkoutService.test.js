@@ -20,6 +20,7 @@ import {
   fetchWorkouts,
   insertTemplate,
   insertWorkout,
+  updateWorkout,
   upsertCurrentPlan,
   upsertBodyWeight,
   upsertWeeklyGoal,
@@ -206,6 +207,20 @@ describe("supabaseWorkoutService", () => {
     queryResults.push({ error });
 
     await expect(deleteWorkout("user-1", "workout-1")).rejects.toBe(error);
+  });
+
+  it("reports when an update matches no workout visible to the user", async () => {
+    queryResults.push({ data: null, error: null });
+
+    await expect(updateWorkout("user-1", {
+      id: "workout-1",
+      exercises: [],
+    })).rejects.toMatchObject({
+      code: "WORKOUT_NOT_UPDATED",
+      message: expect.stringContaining("UPDATE policy"),
+    });
+    expect(queryCalls.filter((call) => call.table === "workouts").map((call) => call.method))
+      .toEqual(["from", "update", "eq", "eq", "select", "maybeSingle"]);
   });
 
   it("fetches the user's current plan and returns null when none exists", async () => {

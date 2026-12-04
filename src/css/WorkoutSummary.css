@@ -19,6 +19,7 @@
 
 .header-top {
   display: flex;
+  position: relative;
   justify-content: center;
   align-items: center;
   gap: 10px;
@@ -115,6 +116,71 @@
   color: #ffc107;
   font-weight: 700;
   font-family: monospace;
+}
+
+.workout-actions-menu {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  z-index: 5;
+  transform: translateY(-50%);
+}
+
+.workout-actions-trigger {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid #444;
+  border-radius: 50%;
+  background: #222;
+  color: #fff;
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.workout-actions-trigger:hover,
+.workout-actions-trigger[aria-expanded="true"] {
+  background: #333;
+  border-color: var(--colouraccent, #3b82f6);
+}
+
+.workout-actions-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  display: grid;
+  min-width: 200px;
+  padding: 6px;
+  border: 1px solid #444;
+  border-radius: 10px;
+  background: #1e1e1e;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.workout-actions-dropdown button {
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #eee;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.workout-actions-dropdown button:hover:not(:disabled),
+.workout-actions-dropdown button:focus-visible {
+  outline: none;
+  background: #303030;
+}
+
+.workout-actions-dropdown button:disabled {
+  color: #777;
+  cursor: not-allowed;
 }
 
 /* Exercise Cards */
@@ -220,84 +286,188 @@
 /* --- Workout Actions --- */
 
 .summary-actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
   margin-top: 2rem;
   padding-top: 1.5rem;
   border-top: 1px solid #333;
 }
 
-.copy-workout-section {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.copy-workout-btn,
-.save-template-trigger-btn {
-  display: inline-flex;
-  width: 100%;
-  min-height: 52px;
-  align-items: center;
-  justify-content: center;
-  padding: 0.8rem 1rem;
-  border-radius: 12px;
+.save-edit-btn {
+  margin-top: 14px;
+  min-height: 42px;
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--colouraccent, #3b82f6);
+  background: var(--colouraccent, #3b82f6);
+  color: #fff;
   font: inherit;
   font-weight: 700;
-  line-height: 1.25;
-  text-align: center;
   cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    transform 0.2s ease;
 }
 
-.copy-workout-btn {
-  color: white;
-  background-color: var(--colouraccent, #3b82f6);
-  border: 1px solid var(--colouraccent, #3b82f6);
-  box-shadow: 0 5px 16px rgba(59, 130, 246, 0.24);
+.workout-edit-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.copy-workout-btn:hover:not(:disabled) {
-  background-color: #2563eb;
-  border-color: #2563eb;
-  box-shadow: 0 7px 20px rgba(59, 130, 246, 0.32);
-  transform: translateY(-1px);
+.edit-workout-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
 }
 
-.save-template-trigger-btn {
-  color: #e2e8f0;
-  background-color: #222;
+.edit-workout-fields label,
+.edit-notes,
+.edit-add-exercise label,
+.edit-set-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #aaa;
+  font-size: 0.8rem;
+}
+
+.edit-workout-fields input,
+.edit-add-exercise select,
+.edit-set-row input,
+.edit-notes textarea {
+  width: 100%;
+  box-sizing: border-box;
   border: 1px solid #444;
+  border-radius: 8px;
+  background: #1e1e1e;
+  color: #fff;
+  padding: 10px;
+  font: inherit;
 }
 
-.save-template-trigger-btn:hover {
-  color: white;
-  background-color: #2a3545;
-  border-color: var(--colouraccent, #3b82f6);
-  transform: translateY(-1px);
+.edit-exercise-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.copy-workout-btn:focus-visible,
-.save-template-trigger-btn:focus-visible {
-  outline: 3px solid rgba(59, 130, 246, 0.55);
-  outline-offset: 3px;
+.edit-exercise-card {
+  border: 1px solid #333;
+  border-radius: 12px;
+  background: #1a1a1a;
+  padding: 12px;
 }
 
-.copy-workout-btn:disabled {
-  opacity: 0.6;
-  cursor: wait;
+.edit-exercise-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.edit-exercise-header h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.remove-exercise-btn,
+.remove-set-btn,
+.add-set-btn,
+.edit-add-exercise button,
+.edit-workout-actions button {
+  min-height: 38px;
+  border: 1px solid #444;
+  border-radius: 8px;
+  background: #262626;
+  color: #ddd;
+  font: inherit;
+  cursor: pointer;
+}
+
+.remove-exercise-btn,
+.remove-set-btn {
+  color: #ff8a8a;
+}
+
+.edit-set-row {
+  display: grid;
+  grid-template-columns: 50px 1fr 1fr auto;
+  align-items: end;
+  gap: 8px;
+  padding: 8px 0;
+  border-top: 1px solid #333;
+}
+
+.edit-set-number {
+  align-self: center;
+  color: #888;
+  font-size: 0.8rem;
+}
+
+.add-set-btn {
+  margin-top: 8px;
+  padding: 0.5rem 0.8rem;
+}
+
+.edit-add-exercise {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 8px;
+}
+
+.edit-add-exercise button {
+  height: 42px;
+  padding: 0 18px;
+}
+
+.edit-notes textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.edit-workout-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.edit-workout-actions button {
+  padding: 0 18px;
+}
+
+.edit-workout-actions .save-edit-btn {
+  margin-top: 0;
+}
+
+@media (max-width: 520px) {
+  .edit-workout-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .edit-set-row {
+    grid-template-columns: 32px minmax(0, 1fr) minmax(0, 1fr) auto;
+    gap: 6px;
+  }
+
+  .edit-set-row label {
+    min-width: 0;
+  }
+
+  .edit-set-row input {
+    min-width: 0;
+    padding: 9px 6px;
+  }
+
+  .edit-set-row .remove-set-btn {
+    width: auto;
+    min-width: 54px;
+    padding: 0 6px;
+  }
 }
 
 /* Input Container */
 .template-input-container {
-  grid-column: 1 / -1;
   width: 100%;
   max-width: none;
   background: #1a1a1a;
@@ -363,13 +533,8 @@
   text-align: center;
 }
 
-.summary-actions > .template-feedback-msg {
-  grid-column: 1 / -1;
-}
-
 @media (max-width: 480px) {
   .summary-actions {
-    grid-template-columns: 1fr;
     gap: 0.75rem;
   }
 }

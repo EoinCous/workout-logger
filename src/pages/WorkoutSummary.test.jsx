@@ -9,6 +9,8 @@ vi.mock('../context/AuthenticationContext', () => ({
 vi.mock('../context/WorkoutContext', () => ({
   useWorkout: () => ({
     setTemplates: vi.fn(),
+    setPersonalBests: vi.fn(),
+    setWorkouts: vi.fn(),
     personalBests: [
       {
         exerciseId: 'farmer-carries',
@@ -35,9 +37,11 @@ vi.mock('../context/WorkoutContext', () => ({
 vi.mock('../supabase/supabaseWorkoutService', () => ({
   fetchTemplates: vi.fn(),
   insertTemplate: vi.fn(),
+  updateWorkout: vi.fn(),
 }));
 
 import WorkoutSummary from './WorkoutSummary';
+import { updateWorkout } from '../supabase/supabaseWorkoutService';
 
 const originalClipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
 
@@ -77,7 +81,8 @@ describe('WorkoutSummary', () => {
       ],
     });
 
-    fireEvent.click(screen.getByRole('button', { name: 'Copy Workout Details' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Workout actions' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Copy Workout Results' }));
 
     await waitFor(() => {
       expect(writeText).toHaveBeenCalledWith(
@@ -102,10 +107,81 @@ describe('WorkoutSummary', () => {
       exercises: [],
     });
 
-    fireEvent.click(screen.getByRole('button', { name: 'Copy Workout Details' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Workout actions' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Copy Workout Results' }));
 
     await waitFor(() => {
       expect(screen.getByRole('status').textContent).toContain('Unable to copy workout.');
+    });
+  });
+
+  it('opens the template form from the workout actions menu', () => {
+    renderSummary({
+      date: '2026-10-31T10:00:00.000Z',
+      completedAt: '2026-10-31T11:00:00.000Z',
+      type: 'full',
+      exercises: [],
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Workout actions' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Save Workout as Template' }));
+
+    expect(screen.getByPlaceholderText('Name this template (e.g., Heavy Legs)')).toBeTruthy();
+    expect(screen.queryByRole('menu')).toBeNull();
+  });
+
+  it('edits workout details and saves the completed workout', async () => {
+    updateWorkout.mockResolvedValue({
+      workout: {
+        id: 'workout-1',
+        date: '2026-10-31T10:00:00.000Z',
+        completedAt: '2026-10-31T11:00:00.000Z',
+        type: 'full',
+        notes: 'Updated notes',
+        exercises: [
+          { id: 'bench-press-barbell', sets: [{ weight: 90, reps: 6 }] },
+        ],
+      },
+      personalBests: [],
+    });
+
+    renderSummary({
+      id: 'workout-1',
+      date: '2026-10-31T10:00:00.000Z',
+      completedAt: '2026-10-31T11:00:00.000Z',
+      type: 'full',
+      notes: '',
+      exercises: [
+        { id: 'bench-press-barbell', sets: [{ weight: '80', reps: '8' }] },
+      ],
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Workout actions' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Edit Workout' }));
+    expect(screen.queryByText('Workout type')).toBeNull();
+    expect(screen.queryByText('Date')).toBeNull();
+    fireEvent.change(screen.getByLabelText('Reps'), {
+      target: { value: '6' },
+    });
+    fireEvent.change(screen.getByLabelText('kg'), {
+      target: { value: '90' },
+    });
+    fireEvent.change(screen.getByLabelText('Notes'), {
+      target: { value: 'Updated notes' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Save Changes' }));
+
+    await waitFor(() => {
+      expect(updateWorkout).toHaveBeenCalledWith(
+        'user-1',
+        expect.objectContaining({
+          id: 'workout-1',
+          notes: 'Updated notes',
+          exercises: [
+            { id: 'bench-press-barbell', sets: [{ weight: 90, reps: 6 }] },
+          ],
+        }),
+      );
     });
   });
 
