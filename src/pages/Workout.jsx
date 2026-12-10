@@ -76,7 +76,7 @@ const Workout = () => {
         {/* Template Section */}
         {templates.length > 0 && (
           <section className="templates-section">
-            <h2>Templates</h2>
+            <h2>Routines</h2>
             <div className="template-list">
               {templates.map((template) => (
                 <div key={template.id} className="template-card">

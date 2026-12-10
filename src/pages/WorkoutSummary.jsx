@@ -302,13 +302,13 @@ const WorkoutSummary = () => {
       const fetchedTemplates = await fetchTemplates(user?.id);
       setTemplates(fetchedTemplates);
 
-      setTemplateFeedback({ type: 'success', message: 'Template saved successfully!' });
+      setTemplateFeedback({ type: 'success', message: 'Routine saved successfully!' });
       setShowTemplateInput(false);
     } catch (error) {
       console.error(error);
       setTemplateFeedback({ 
         type: 'error', 
-        message: 'Failed to save. You may have reached the 5 template limit.' 
+        message: 'Failed to save. You may have reached the 7 routine limit.'
       });
     } finally {
       setIsSavingTemplate(false);
@@ -378,7 +378,7 @@ const WorkoutSummary = () => {
                           }}
                           disabled={templateFeedback.type === 'success'}
                         >
-                          Save Workout as Template
+                          Save as Routine
                         </button>
                         <button
                           type="button"
@@ -614,7 +614,7 @@ const WorkoutSummary = () => {
             <div className="template-input-container">
               <input
                 type="text"
-                placeholder="Name this template (e.g., Heavy Legs)"
+                placeholder="Name this routine (e.g. Heavy Legs, Upperbody, ...)"
                 value={templateName}
                 onChange={(e) => setTemplateName(e.target.value)}
                 maxLength={30}

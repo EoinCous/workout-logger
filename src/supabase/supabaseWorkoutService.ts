@@ -399,7 +399,7 @@ export const insertTemplate = async (userId: string, template: TemplateInput) =>
 
   if (countError) throw countError;
 
-  if (count !== null && count >= 5) {
+  if (count !== null && count >= 7) {
     throw Object.assign(new Error('Template limit reached'), { code: 'LIMIT_REACHED' });
   }
 

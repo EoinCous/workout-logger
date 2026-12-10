@@ -410,7 +410,7 @@ describe("supabaseWorkoutService", () => {
   it("inserts a template when the user is below the limit", async () => {
     const insertedTemplate = { id: "template-1", name: "Full Body" };
     queryResults.push(
-      { count: 4, error: null },
+      { count: 6, error: null },
       { data: insertedTemplate, error: null }
     );
     const template = {
@@ -430,8 +430,8 @@ describe("supabaseWorkoutService", () => {
     });
   });
 
-  it("rejects template creation at the five-template limit", async () => {
-    queryResults.push({ count: 5, error: null });
+  it("rejects template creation at the seven-template limit", async () => {
+    queryResults.push({ count: 7, error: null });
 
     await expect(insertTemplate("user-1", {
       name: "Full Body",

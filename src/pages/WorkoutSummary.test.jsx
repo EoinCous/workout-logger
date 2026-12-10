@@ -115,7 +115,7 @@ describe('WorkoutSummary', () => {
     });
   });
 
-  it('opens the template form from the workout actions menu', () => {
+  it('opens the routine form from the workout actions menu', () => {
     renderSummary({
       date: '2026-10-31T10:00:00.000Z',
       completedAt: '2026-10-31T11:00:00.000Z',
@@ -124,9 +124,9 @@ describe('WorkoutSummary', () => {
     });
 
     fireEvent.click(screen.getByRole('button', { name: 'Workout actions' }));
-    fireEvent.click(screen.getByRole('menuitem', { name: 'Save Workout as Template' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Save as Routine' }));
 
-    expect(screen.getByPlaceholderText('Name this template (e.g., Heavy Legs)')).toBeTruthy();
+    expect(screen.getByPlaceholderText('Name this routine (e.g. Heavy Legs, Upperbody, ...)')).toBeTruthy();
     expect(screen.queryByRole('menu')).toBeNull();
   });
 

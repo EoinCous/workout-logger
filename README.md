@@ -76,7 +76,7 @@ Workout exercise lists are stored as JSON/JSONB values.
 | `workouts` | `id`, `user_id`, `date`, `type`, `exercises`, `completed_at`, `notes` | A row represents a logged workout. `id` is the row identifier; `user_id` identifies its owner. |
 | `personal_bests` | `id`, `user_id`, `exercise_id`, `tracking_type`, `name`, `muscle`, `weight`, `reps`, `seconds`, `achieved_in_workout_id`, `achieved_at` | All personal bests saved as an append-only history log. Rows will be deleted if their associated workout is deleted. |
 | `current_plan` | `user_id`, `date`, `type`, `exercises` | One row per user; `user_id` must be unique for plan upserts. |
-| `templates` | `id`, `user_id`, `name`, `type`, `exercises`, `created_at` | Saved workout templates. The client limits each user to five templates. |
+| `templates` | `id`, `user_id`, `name`, `type`, `exercises`, `created_at` | Saved workout templates. The client limits each user to seven templates. |
 | `weekly_goal` | `user_id`, `weekly_goal` | One row per user; `user_id` must be unique for goal upserts. |
 | `body_weights` | `user_id`, `recorded_date`, `weight` | One entry per user per date; `(user_id, recorded_date)` must be unique for upserts. |
 
